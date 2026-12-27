@@ -2,7 +2,7 @@
 
 A frontend for organizing course notes, built with HTML5 and CSS3 only. It is a university academic project that demonstrates page structure, form design, responsive layout and CSS-only interaction.
 
-**Live site:** add the Netlify address here after deployment
+**Live site:** https://smart-notes-ms.netlify.app
 
 > This is a frontend demonstration. It has no server and no database. Accounts are not checked, and notes, categories and profile changes are not saved. All names, notes and dates are sample content.
 
