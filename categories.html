@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories | Smart Notes Management System</title>
+  <meta name="description" content="Categories used to organize the sample notes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23172B4D'/%3E%3Cpath%20d='M9%2012h14M9%2019h8'%20stroke='%23fff'%20stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/forms.css">
+  <link rel="stylesheet" href="static/css/categories.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span class="brand__mark" aria-hidden="true"></span>Smart Notes</a>
+      <h1 class="topbar__title">Categories</h1>
+      <form class="topbar__search" action="notes.html#search-results" role="search">
+        <label class="visually-hidden" for="topbar-search">Search notes</label>
+        <input class="input" type="search" id="topbar-search" placeholder="Search notes" required>
+        <button class="button" type="submit">Search</button>
+      </form>
+      <a class="topbar__user" href="profile.html">
+        <span class="topbar__initials" aria-hidden="true">LH</span>
+        <span class="topbar__name">Layla Hassan</span>
+      </a>
+      <button class="menu-button" type="button" popovertarget="sidebar">Menu</button>
+    </header>
+
+    <!-- Sidebar navigation. On small screens the Menu button opens it. -->
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation" popover>
+      <button class="sidebar__close" type="button" popovertarget="sidebar" popovertargetaction="hide">Close menu</button>
+      <ul class="sidebar__list">
+        <li><a class="sidebar__link" href="dashboard.html">Dashboard</a></li>
+        <li><a class="sidebar__link" href="notes.html">All Notes <span class="sidebar__count">10</span></a></li>
+        <li><a class="sidebar__link" href="add-note.html">Add Note</a></li>
+        <li><a class="sidebar__link" href="categories.html" aria-current="page">Categories <span class="sidebar__count">7</span></a></li>
+        <li><a class="sidebar__link" href="favorites.html">Favorites <span class="sidebar__count">4</span></a></li>
+      </ul>
+      <ul class="sidebar__list sidebar__list--account">
+        <li><a class="sidebar__link" href="profile.html">Profile</a></li>
+        <li><a class="sidebar__link" href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Page content -->
+    <main class="main" id="main-content">
+      <!-- Demonstration messages: opened by the category forms -->
+      <p class="message" id="category-saved" role="status">
+        <span><strong>Category form complete.</strong> This is a frontend demonstration, so no category was added or changed.</span>
+        <a href="#add-category">Close</a>
+      </p>
+      <p class="message" id="category-deleted" role="status">
+        <span><strong>Delete confirmed.</strong> This is a frontend demonstration, so the category is still in the list.</span>
+        <a href="#add-category">Close</a>
+      </p>
+
+      <div class="page-intro">
+        <p class="page-intro__text">Each sample note belongs to one category. View a category to see its notes.</p>
+        <a class="button" href="#add-category">Add category</a>
+      </div>
+
+      <div class="categories">
+
+        <!-- Category table -->
+        <section class="panel" aria-label="Category list">
+          <table class="table category-table">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Description</th>
+                <th class="table__number" scope="col">Notes</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row="personal">
+                <th scope="row">Personal</th>
+                <td class="category-table__description">Budgets, travel and everyday lists.</td>
+                <td class="table__number">1</td>
+                <td class="category-table__actions">
+                  <p class="actions">
+                    <a href="#personal" aria-label="View: Personal">View</a>
+                    <a href="#edit-personal" aria-label="Edit: Personal">Edit</a>
+                    <a class="actions__delete" href="#delete-personal" aria-label="Delete: Personal">Delete</a>
+                  </p>
+                </td>
+              </tr>
+              <tr data-row="education">
+                <th scope="row">Education</th>
+                <td class="category-table__description">Lecture summaries and exam revision.</td>
+                <td class="table__number">2</td>
+                <td class="category-table__actions">
+                  <p class="actions">
+                    <a href="#education" aria-label="View: Education">View</a>
+                    <a href="#edit-education" aria-label="Edit: Education">Edit</a>
+                    <a class="actions__delete" href="#delete-education" aria-label="Delete: Education">Delete</a>
+                  </p>
+                </td>
+              </tr>
+              <tr data-row="programming">
+                <th scope="row">Programming</th>
+                <td class="category-table__description">Algorithms, code patterns and debugging notes.</td>
+                <td class="table__number">2</td>
+                <td class="category-table__actions">
+                  <p class="actions">
+                    <a href="#programming" aria-label="View: Programming">View</a>
+                    <a href="#edit-programming" aria-label="Edit: Programming">Edit</a>
+                    <a class="actions__delete" href="#delete-programming" aria-label="Delete: Programming">Delete</a>
+                  </p>
+                </td>
+              </tr>
+              <tr data-row="business">
+                <th scope="row">Business</th>
+                <td class="category-table__description">Client meetings and project briefs.</td>
+                <td class="table__number">1</td>
+                <td class="category-table__actions">
+                  <p class="actions">
+                    <a href="#business" aria-label="View: Business">View</a>
+                    <a href="#edit-business" aria-label="Edit: Business">Edit</a>
+                    <a class="actions__delete" href="#delete-business" aria-label="Delete: Business">Delete</a>
+                  </p>
+                </td>
+              </tr>
+              <tr data-row="technology">
+                <th scope="row">Technology</th>
+                <td class="category-table__description">Devices, software and file management.</td>
+                <td class="table__number">1</td>
+                <td class="category-table__actions">
+                  <p class="actions">
+                    <a href="#technology" aria-label="View: Technology">View</a>
+                    <a href="#edit-technology" aria-label="Edit: Technology">Edit</a>
+                    <a class="actions__delete" href="#delete-technology" aria-label="Delete: Technology">Delete</a>
+                  </p>
+                </td>
+              </tr>
+              <tr data-row="important">
+                <th scope="row">Important</th>
+                <td class="category-table__description">Deadlines and details needed at short notice.</td>
+                <td class="table__number">1</td>
+                <td class="category-table__actions">
+                  <p class="actions">
+                    <a href="#important" aria-label="View: Important">View</a>
+                    <a href="#edit-important" aria-label="Edit: Important">Edit</a>
+                    <a class="actions__delete" href="#delete-important" aria-label="Delete: Important">Delete</a>
+                  </p>
+                </td>
+              </tr>
+              <tr data-row="research">
+                <th scope="row">Research</th>
+                <td class="category-table__description">Reading notes, sources and study planning.</td>
+                <td class="table__number">2</td>
+                <td class="category-table__actions">
+                  <p class="actions">
+                    <a href="#research" aria-label="View: Research">View</a>
+                    <a href="#edit-research" aria-label="Edit: Research">Edit</a>
+                    <a class="actions__delete" href="#delete-research" aria-label="Delete: Research">Delete</a>
+                  </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!--
+          Side panel. Only one panel is visible at a time: the one whose id is in
+          the page address, or the Add Category form when there is none.
+        -->
+        <div class="view-group">
+
+          <section class="view panel" id="add-category" aria-labelledby="add-category-title">
+            <header class="panel__header">
+              <h2 id="add-category-title">Add category</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="category-name">Category name</label>
+                <input class="input" type="text" id="category-name" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="category-description">Description</label>
+                <textarea class="input" id="category-description" rows="3" maxlength="120"></textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Add category</button>
+                <button class="button" type="reset">Clear</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Personal: view, edit, delete -->
+          <section class="view panel" id="personal" aria-labelledby="personal-title">
+            <header class="panel__header">
+              <h2 id="personal-title">Personal</h2>
+              <a href="#add-category">Close</a>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">Budgets, travel and everyday lists.</p>
+              <h3 class="category-panel__heading">1 note</h3>
+              <ul class="category-notes">
+                <li><a href="note-details.html#monthly-budget">Monthly budget</a> <time datetime="2026-12-12">Updated 12 Dec 2026</time></li>
+              </ul>
+              <p class="button-row">
+                <a class="button" href="#edit-personal">Edit</a>
+                <a class="button" href="#delete-personal">Delete</a>
+              </p>
+            </div>
+          </section>
+          <section class="view panel" id="edit-personal" aria-labelledby="edit-personal-title">
+            <header class="panel__header">
+              <h2 id="edit-personal-title">Edit Personal</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="personal-name">Category name</label>
+                <input class="input" type="text" id="personal-name" value="Personal" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="personal-description">Description</label>
+                <textarea class="input" id="personal-description" rows="3" maxlength="120">Budgets, travel and everyday lists.</textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Update category</button>
+                <a class="button" href="#personal">Cancel</a>
+              </div>
+            </form>
+          </section>
+          <section class="view panel" id="delete-personal" aria-labelledby="delete-personal-title">
+            <header class="panel__header">
+              <h2 id="delete-personal-title">Delete Personal?</h2>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">This category contains 1 note. In a complete system the notes would need a new category first. In this demonstration nothing is deleted.</p>
+              <p class="button-row">
+                <a class="button button--danger" href="#category-deleted">Delete category</a>
+                <a class="button" href="#personal">Cancel</a>
+              </p>
+            </div>
+          </section>
+
+          <!-- Education: view, edit, delete -->
+          <section class="view panel" id="education" aria-labelledby="education-title">
+            <header class="panel__header">
+              <h2 id="education-title">Education</h2>
+              <a href="#add-category">Close</a>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">Lecture summaries and exam revision.</p>
+              <h3 class="category-panel__heading">2 notes</h3>
+              <ul class="category-notes">
+                <li><a href="note-details.html#eigenvalues">Eigenvalues and eigenvectors</a> <time datetime="2026-12-23">Updated 23 Dec 2026</time></li>
+                <li><a href="note-details.html#database-normalization">Database normalization rules</a> <time datetime="2026-12-22">Updated 22 Dec 2026</time></li>
+              </ul>
+              <p class="button-row">
+                <a class="button" href="#edit-education">Edit</a>
+                <a class="button" href="#delete-education">Delete</a>
+              </p>
+            </div>
+          </section>
+          <section class="view panel" id="edit-education" aria-labelledby="edit-education-title">
+            <header class="panel__header">
+              <h2 id="edit-education-title">Edit Education</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="education-name">Category name</label>
+                <input class="input" type="text" id="education-name" value="Education" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="education-description">Description</label>
+                <textarea class="input" id="education-description" rows="3" maxlength="120">Lecture summaries and exam revision.</textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Update category</button>
+                <a class="button" href="#education">Cancel</a>
+              </div>
+            </form>
+          </section>
+          <section class="view panel" id="delete-education" aria-labelledby="delete-education-title">
+            <header class="panel__header">
+              <h2 id="delete-education-title">Delete Education?</h2>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">This category contains 2 notes. In a complete system the notes would need a new category first. In this demonstration nothing is deleted.</p>
+              <p class="button-row">
+                <a class="button button--danger" href="#category-deleted">Delete category</a>
+                <a class="button" href="#education">Cancel</a>
+              </p>
+            </div>
+          </section>
+
+          <!-- Programming: view, edit, delete -->
+          <section class="view panel" id="programming" aria-labelledby="programming-title">
+            <header class="panel__header">
+              <h2 id="programming-title">Programming</h2>
+              <a href="#add-category">Close</a>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">Algorithms, code patterns and debugging notes.</p>
+              <h3 class="category-panel__heading">2 notes</h3>
+              <ul class="category-notes">
+                <li><a href="note-details.html#binary-search">Binary search mistakes to avoid</a> <time datetime="2026-12-18">Updated 18 Dec 2026</time></li>
+                <li><a href="note-details.html#css-grid-patterns">CSS Grid patterns I reuse</a> <time datetime="2026-12-14">Updated 14 Dec 2026</time></li>
+              </ul>
+              <p class="button-row">
+                <a class="button" href="#edit-programming">Edit</a>
+                <a class="button" href="#delete-programming">Delete</a>
+              </p>
+            </div>
+          </section>
+          <section class="view panel" id="edit-programming" aria-labelledby="edit-programming-title">
+            <header class="panel__header">
+              <h2 id="edit-programming-title">Edit Programming</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="programming-name">Category name</label>
+                <input class="input" type="text" id="programming-name" value="Programming" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="programming-description">Description</label>
+                <textarea class="input" id="programming-description" rows="3" maxlength="120">Algorithms, code patterns and debugging notes.</textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Update category</button>
+                <a class="button" href="#programming">Cancel</a>
+              </div>
+            </form>
+          </section>
+          <section class="view panel" id="delete-programming" aria-labelledby="delete-programming-title">
+            <header class="panel__header">
+              <h2 id="delete-programming-title">Delete Programming?</h2>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">This category contains 2 notes. In a complete system the notes would need a new category first. In this demonstration nothing is deleted.</p>
+              <p class="button-row">
+                <a class="button button--danger" href="#category-deleted">Delete category</a>
+                <a class="button" href="#programming">Cancel</a>
+              </p>
+            </div>
+          </section>
+
+          <!-- Business: view, edit, delete -->
+          <section class="view panel" id="business" aria-labelledby="business-title">
+            <header class="panel__header">
+              <h2 id="business-title">Business</h2>
+              <a href="#add-category">Close</a>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">Client meetings and project briefs.</p>
+              <h3 class="category-panel__heading">1 note</h3>
+              <ul class="category-notes">
+                <li><a href="note-details.html#cafe-website-brief">Café website brief</a> <time datetime="2026-11-26">Updated 26 Nov 2026</time></li>
+              </ul>
+              <p class="button-row">
+                <a class="button" href="#edit-business">Edit</a>
+                <a class="button" href="#delete-business">Delete</a>
+              </p>
+            </div>
+          </section>
+          <section class="view panel" id="edit-business" aria-labelledby="edit-business-title">
+            <header class="panel__header">
+              <h2 id="edit-business-title">Edit Business</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="business-name">Category name</label>
+                <input class="input" type="text" id="business-name" value="Business" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="business-description">Description</label>
+                <textarea class="input" id="business-description" rows="3" maxlength="120">Client meetings and project briefs.</textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Update category</button>
+                <a class="button" href="#business">Cancel</a>
+              </div>
+            </form>
+          </section>
+          <section class="view panel" id="delete-business" aria-labelledby="delete-business-title">
+            <header class="panel__header">
+              <h2 id="delete-business-title">Delete Business?</h2>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">This category contains 1 note. In a complete system the notes would need a new category first. In this demonstration nothing is deleted.</p>
+              <p class="button-row">
+                <a class="button button--danger" href="#category-deleted">Delete category</a>
+                <a class="button" href="#business">Cancel</a>
+              </p>
+            </div>
+          </section>
+
+          <!-- Technology: view, edit, delete -->
+          <section class="view panel" id="technology" aria-labelledby="technology-title">
+            <header class="panel__header">
+              <h2 id="technology-title">Technology</h2>
+              <a href="#add-category">Close</a>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">Devices, software and file management.</p>
+              <h3 class="category-panel__heading">1 note</h3>
+              <ul class="category-notes">
+                <li><a href="note-details.html#coursework-backup">Backup plan for coursework</a> <time datetime="2026-11-05">Updated 5 Nov 2026</time></li>
+              </ul>
+              <p class="button-row">
+                <a class="button" href="#edit-technology">Edit</a>
+                <a class="button" href="#delete-technology">Delete</a>
+              </p>
+            </div>
+          </section>
+          <section class="view panel" id="edit-technology" aria-labelledby="edit-technology-title">
+            <header class="panel__header">
+              <h2 id="edit-technology-title">Edit Technology</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="technology-name">Category name</label>
+                <input class="input" type="text" id="technology-name" value="Technology" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="technology-description">Description</label>
+                <textarea class="input" id="technology-description" rows="3" maxlength="120">Devices, software and file management.</textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Update category</button>
+                <a class="button" href="#technology">Cancel</a>
+              </div>
+            </form>
+          </section>
+          <section class="view panel" id="delete-technology" aria-labelledby="delete-technology-title">
+            <header class="panel__header">
+              <h2 id="delete-technology-title">Delete Technology?</h2>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">This category contains 1 note. In a complete system the notes would need a new category first. In this demonstration nothing is deleted.</p>
+              <p class="button-row">
+                <a class="button button--danger" href="#category-deleted">Delete category</a>
+                <a class="button" href="#technology">Cancel</a>
+              </p>
+            </div>
+          </section>
+
+          <!-- Important: view, edit, delete -->
+          <section class="view panel" id="important" aria-labelledby="important-title">
+            <header class="panel__header">
+              <h2 id="important-title">Important</h2>
+              <a href="#add-category">Close</a>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">Deadlines and details needed at short notice.</p>
+              <h3 class="category-panel__heading">1 note</h3>
+              <ul class="category-notes">
+                <li><a href="note-details.html#exam-timetable">Final exam timetable</a> <time datetime="2026-12-20">Updated 20 Dec 2026</time></li>
+              </ul>
+              <p class="button-row">
+                <a class="button" href="#edit-important">Edit</a>
+                <a class="button" href="#delete-important">Delete</a>
+              </p>
+            </div>
+          </section>
+          <section class="view panel" id="edit-important" aria-labelledby="edit-important-title">
+            <header class="panel__header">
+              <h2 id="edit-important-title">Edit Important</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="important-name">Category name</label>
+                <input class="input" type="text" id="important-name" value="Important" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="important-description">Description</label>
+                <textarea class="input" id="important-description" rows="3" maxlength="120">Deadlines and details needed at short notice.</textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Update category</button>
+                <a class="button" href="#important">Cancel</a>
+              </div>
+            </form>
+          </section>
+          <section class="view panel" id="delete-important" aria-labelledby="delete-important-title">
+            <header class="panel__header">
+              <h2 id="delete-important-title">Delete Important?</h2>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">This category contains 1 note. In a complete system the notes would need a new category first. In this demonstration nothing is deleted.</p>
+              <p class="button-row">
+                <a class="button button--danger" href="#category-deleted">Delete category</a>
+                <a class="button" href="#important">Cancel</a>
+              </p>
+            </div>
+          </section>
+
+          <!-- Research: view, edit, delete -->
+          <section class="view panel" id="research" aria-labelledby="research-title">
+            <header class="panel__header">
+              <h2 id="research-title">Research</h2>
+              <a href="#add-category">Close</a>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">Reading notes, sources and study planning.</p>
+              <h3 class="category-panel__heading">2 notes</h3>
+              <ul class="category-notes">
+                <li><a href="note-details.html#reading-notes-memory">Reading notes: note-taking and memory</a> <time datetime="2026-12-02">Updated 2 Dec 2026</time></li>
+                <li><a href="note-details.html#usability-test-questions">Usability test questions</a> <time datetime="2026-11-24">Updated 24 Nov 2026</time></li>
+              </ul>
+              <p class="button-row">
+                <a class="button" href="#edit-research">Edit</a>
+                <a class="button" href="#delete-research">Delete</a>
+              </p>
+            </div>
+          </section>
+          <section class="view panel" id="edit-research" aria-labelledby="edit-research-title">
+            <header class="panel__header">
+              <h2 id="edit-research-title">Edit Research</h2>
+            </header>
+            <form class="form panel__body" action="categories.html#category-saved">
+              <div class="field">
+                <label class="field__label" for="research-name">Category name</label>
+                <input class="input" type="text" id="research-name" value="Research" maxlength="30" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="research-description">Description</label>
+                <textarea class="input" id="research-description" rows="3" maxlength="120">Reading notes, sources and study planning.</textarea>
+              </div>
+              <div class="form__actions">
+                <button class="button button--primary" type="submit">Update category</button>
+                <a class="button" href="#research">Cancel</a>
+              </div>
+            </form>
+          </section>
+          <section class="view panel" id="delete-research" aria-labelledby="delete-research-title">
+            <header class="panel__header">
+              <h2 id="delete-research-title">Delete Research?</h2>
+            </header>
+            <div class="panel__body">
+              <p class="category-panel__text">This category contains 2 notes. In a complete system the notes would need a new category first. In this demonstration nothing is deleted.</p>
+              <p class="button-row">
+                <a class="button button--danger" href="#category-deleted">Delete category</a>
+                <a class="button" href="#research">Cancel</a>
+              </p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Academic frontend project. All notes, names and dates are sample content, and nothing you enter is saved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | Smart Notes Management System</title>
+  <meta name="description" content="Sample user profile and the Edit Profile form.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23172B4D'/%3E%3Cpath%20d='M9%2012h14M9%2019h8'%20stroke='%23fff'%20stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/forms.css">
+  <link rel="stylesheet" href="static/css/profile.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span class="brand__mark" aria-hidden="true"></span>Smart Notes</a>
+      <h1 class="topbar__title">Profile</h1>
+      <a class="topbar__user" href="profile.html">
+        <span class="topbar__initials" aria-hidden="true">LH</span>
+        <span class="topbar__name">Layla Hassan</span>
+      </a>
+      <button class="menu-button" type="button" popovertarget="sidebar">Menu</button>
+    </header>
+
+    <!-- Sidebar navigation. On small screens the Menu button opens it. -->
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation" popover>
+      <button class="sidebar__close" type="button" popovertarget="sidebar" popovertargetaction="hide">Close menu</button>
+      <ul class="sidebar__list">
+        <li><a class="sidebar__link" href="dashboard.html">Dashboard</a></li>
+        <li><a class="sidebar__link" href="notes.html">All Notes <span class="sidebar__count">10</span></a></li>
+        <li><a class="sidebar__link" href="add-note.html">Add Note</a></li>
+        <li><a class="sidebar__link" href="categories.html">Categories <span class="sidebar__count">7</span></a></li>
+        <li><a class="sidebar__link" href="favorites.html">Favorites <span class="sidebar__count">4</span></a></li>
+      </ul>
+      <ul class="sidebar__list sidebar__list--account">
+        <li><a class="sidebar__link" href="profile.html" aria-current="page">Profile</a></li>
+        <li><a class="sidebar__link" href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Page content -->
+    <main class="main" id="main-content">
+      <p class="message" id="profile-saved" role="status">
+        <span><strong>Profile form complete.</strong> This is a frontend demonstration, so the profile was not changed.</span>
+        <a href="profile.html">Close</a>
+      </p>
+
+      <div class="view-group profile">
+
+        <!-- Profile information -->
+        <section class="view panel" id="profile-details" aria-labelledby="profile-name">
+          <header class="profile__header">
+            <span class="profile__initials" aria-hidden="true">LH</span>
+            <div>
+              <h2 class="profile__name" id="profile-name">Layla Hassan</h2>
+              <p class="muted">Sample account</p>
+            </div>
+            <p class="button-row">
+              <a class="button" href="#edit-profile">Edit profile</a>
+              <a class="button" href="index.html">Logout</a>
+            </p>
+          </header>
+          <dl class="profile__list">
+            <div class="profile__row">
+              <dt>Full name</dt>
+              <dd>Layla Hassan</dd>
+            </div>
+            <div class="profile__row">
+              <dt>Username</dt>
+              <dd>layla.hassan</dd>
+            </div>
+            <div class="profile__row">
+              <dt>Email address</dt>
+              <dd>layla.hassan@example.com</dd>
+            </div>
+            <div class="profile__row">
+              <dt>Study program</dt>
+              <dd>BSc Computer Science, third year</dd>
+            </div>
+            <div class="profile__row">
+              <dt>About</dt>
+              <dd>I use Smart Notes for lecture summaries, exam revision and small client projects.</dd>
+            </div>
+            <div class="profile__row">
+              <dt>Notes</dt>
+              <dd>10 notes in 7 categories, 4 favorites</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Edit Profile form: opened by the "Edit profile" link -->
+        <section class="view panel" id="edit-profile" aria-labelledby="edit-profile-title">
+          <header class="panel__header">
+            <h2 id="edit-profile-title">Edit profile</h2>
+          </header>
+          <form class="form profile__form" action="profile.html#profile-saved">
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="profile-full-name">Full name</label>
+                <input class="input" type="text" id="profile-full-name" value="Layla Hassan" autocomplete="off" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="profile-username">Username</label>
+                <input class="input" type="text" id="profile-username" value="layla.hassan" autocomplete="off" minlength="3" required>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="profile-email">Email address</label>
+                <input class="input" type="email" id="profile-email" value="layla.hassan@example.com" autocomplete="off" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="profile-program">Study program</label>
+                <input class="input" type="text" id="profile-program" value="BSc Computer Science, third year" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="profile-about">About</label>
+              <textarea class="input" id="profile-about" rows="4">I use Smart Notes for lecture summaries, exam revision and small client projects.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update profile</button>
+              <a class="button" href="#profile-details">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Academic frontend project. All notes, names and dates are sample content, and nothing you enter is saved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

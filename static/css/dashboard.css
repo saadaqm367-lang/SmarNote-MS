@@ -1,0 +1,181 @@
+/* ==========================================================================
+   dashboard.css
+   Dashboard page (dashboard.html).
+
+   1. Welcome area
+   2. Summary cards
+   3. Dashboard columns
+   4. Recently created notes
+   5. Recent activity and category overview
+   ========================================================================== */
+
+
+/* 1. Welcome area
+   ========================================================================== */
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+  margin-bottom: var(--space-5);
+}
+
+.welcome__title {
+  font-size: 21px;
+}
+
+.welcome__text {
+  margin-top: var(--space-1);
+  color: var(--text-secondary-dark);
+}
+
+
+/* 2. Summary cards
+   ========================================================================== */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.summary__card {
+  display: grid;
+  align-content: start;
+  height: 100%;
+  padding: var(--space-4) var(--space-5);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.summary__card:hover {
+  border-color: var(--border-input);
+  color: var(--text);
+}
+
+.summary__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.summary__value {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.summary__detail {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+
+/* 3. Dashboard columns
+   ========================================================================== */
+
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.dashboard-columns__column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+
+/* 4. Recently created notes
+   ========================================================================== */
+
+.recent-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.recent-note:last-child {
+  border-bottom: 0;
+}
+
+.recent-note__title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.recent-note__title a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.recent-note__date {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: right;
+}
+
+.recent-note__preview {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-note__category {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: right;
+}
+
+
+/* 5. Recent activity and category overview
+   ========================================================================== */
+
+.activity,
+.category-overview {
+  padding: var(--space-2) var(--space-5);
+}
+
+.activity__item {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.activity__item + .activity__item,
+.category-overview__item + .category-overview__item {
+  border-top: 1px solid var(--border);
+}
+
+.activity__item time {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.category-overview__link {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.category-overview__link:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.category-overview__count {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}

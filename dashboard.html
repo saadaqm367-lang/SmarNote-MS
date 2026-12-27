@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Smart Notes Management System</title>
+  <meta name="description" content="Overview of the sample notes, recent activity and categories.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23172B4D'/%3E%3Cpath%20d='M9%2012h14M9%2019h8'%20stroke='%23fff'%20stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/forms.css">
+  <link rel="stylesheet" href="static/css/dashboard.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span class="brand__mark" aria-hidden="true"></span>Smart Notes</a>
+      <h1 class="topbar__title">Dashboard</h1>
+      <form class="topbar__search" action="notes.html#search-results" role="search">
+        <label class="visually-hidden" for="topbar-search">Search notes</label>
+        <input class="input" type="search" id="topbar-search" placeholder="Search notes" required>
+        <button class="button" type="submit">Search</button>
+      </form>
+      <a class="topbar__user" href="profile.html">
+        <span class="topbar__initials" aria-hidden="true">LH</span>
+        <span class="topbar__name">Layla Hassan</span>
+      </a>
+      <button class="menu-button" type="button" popovertarget="sidebar">Menu</button>
+    </header>
+
+    <!-- Sidebar navigation. On small screens the Menu button opens it. -->
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation" popover>
+      <button class="sidebar__close" type="button" popovertarget="sidebar" popovertargetaction="hide">Close menu</button>
+      <ul class="sidebar__list">
+        <li><a class="sidebar__link" href="dashboard.html" aria-current="page">Dashboard</a></li>
+        <li><a class="sidebar__link" href="notes.html">All Notes <span class="sidebar__count">10</span></a></li>
+        <li><a class="sidebar__link" href="add-note.html">Add Note</a></li>
+        <li><a class="sidebar__link" href="categories.html">Categories <span class="sidebar__count">7</span></a></li>
+        <li><a class="sidebar__link" href="favorites.html">Favorites <span class="sidebar__count">4</span></a></li>
+      </ul>
+      <ul class="sidebar__list sidebar__list--account">
+        <li><a class="sidebar__link" href="profile.html">Profile</a></li>
+        <li><a class="sidebar__link" href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Page content -->
+    <main class="main" id="main-content">
+      <!-- Welcome message and quick actions -->
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div>
+          <h2 class="welcome__title" id="welcome-title">Welcome back, Layla</h2>
+          <p class="welcome__text">This is a sample account. The figures below are counted from its ten sample notes.</p>
+        </div>
+        <nav class="button-row" aria-label="Quick actions">
+          <a class="button button--primary" href="add-note.html">Add note</a>
+          <a class="button" href="notes.html">Browse notes</a>
+          <a class="button" href="categories.html#add-category">Add category</a>
+        </nav>
+      </section>
+
+      <!-- Summary cards -->
+      <ul class="summary" aria-label="Notes summary">
+        <li>
+          <a class="summary__card panel" href="notes.html">
+            <span class="summary__label">Total Notes</span>
+            <span class="summary__value">10</span>
+            <span class="summary__detail">In 7 categories</span>
+          </a>
+        </li>
+        <li>
+          <a class="summary__card panel" href="#recent-notes">
+            <span class="summary__label">Recent Notes</span>
+            <span class="summary__value">4</span>
+            <span class="summary__detail">Created in December 2026</span>
+          </a>
+        </li>
+        <li>
+          <a class="summary__card panel" href="categories.html">
+            <span class="summary__label">Categories</span>
+            <span class="summary__value">7</span>
+            <span class="summary__detail">1 or 2 notes in each</span>
+          </a>
+        </li>
+        <li>
+          <a class="summary__card panel" href="favorites.html">
+            <span class="summary__label">Favorite Notes</span>
+            <span class="summary__value">4</span>
+            <span class="summary__detail">Marked with a star</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="dashboard-columns">
+        <div class="dashboard-columns__column">
+
+          <!-- Recently created notes -->
+          <section class="panel" id="recent-notes" aria-labelledby="recent-title">
+            <header class="panel__header">
+              <h2 id="recent-title">Recently created notes</h2>
+              <a href="notes.html">All notes</a>
+            </header>
+            <article class="recent-note">
+              <h3 class="recent-note__title"><a href="note-details.html#eigenvalues">Eigenvalues and eigenvectors</a></h3>
+              <p class="recent-note__date"><time datetime="2026-12-21">21 Dec 2026</time></p>
+              <p class="recent-note__preview">An eigenvector keeps its direction when the matrix is applied to it; only its length or sign changes. The eigenvalue is the scale factor: Av = λv.</p>
+              <p class="recent-note__category">Education</p>
+            </article>
+            <article class="recent-note">
+              <h3 class="recent-note__title"><a href="note-details.html#binary-search">Binary search mistakes to avoid</a></h3>
+              <p class="recent-note__date"><time datetime="2026-12-18">18 Dec 2026</time></p>
+              <p class="recent-note__preview">The idea is simple, but I lost marks on the boundaries twice. These are the points to check every time.</p>
+              <p class="recent-note__category">Programming</p>
+            </article>
+            <article class="recent-note">
+              <h3 class="recent-note__title"><a href="note-details.html#exam-timetable">Final exam timetable</a></h3>
+              <p class="recent-note__date"><time datetime="2026-12-15">15 Dec 2026</time></p>
+              <p class="recent-note__preview">Copied from the department notice board on 15 December. Check the board again the day before each exam.</p>
+              <p class="recent-note__category">Important</p>
+            </article>
+            <article class="recent-note">
+              <h3 class="recent-note__title"><a href="note-details.html#database-normalization">Database normalization rules</a></h3>
+              <p class="recent-note__date"><time datetime="2026-12-04">4 Dec 2026</time></p>
+              <p class="recent-note__preview">Summary of the week 9 lecture, rewritten in my own words for the exam.</p>
+              <p class="recent-note__category">Education</p>
+            </article>
+          </section>
+
+          <!-- Notes overview -->
+          <section class="panel" aria-labelledby="overview-title">
+            <header class="panel__header">
+              <h2 id="overview-title">Notes overview</h2>
+            </header>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Month created</th>
+                  <th class="table__number" scope="col">Notes</th>
+                  <th class="table__number" scope="col">Favorites</th>
+                  <th class="table__number" scope="col">Categories</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">December 2026</th>
+                  <td class="table__number">4</td>
+                  <td class="table__number">2</td>
+                  <td class="table__number">3</td>
+                </tr>
+                <tr>
+                  <th scope="row">November 2026</th>
+                  <td class="table__number">4</td>
+                  <td class="table__number">2</td>
+                  <td class="table__number">3</td>
+                </tr>
+                <tr>
+                  <th scope="row">October 2026</th>
+                  <td class="table__number">2</td>
+                  <td class="table__number">0</td>
+                  <td class="table__number">2</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+        </div>
+        <div class="dashboard-columns__column">
+
+          <!-- Recent activity -->
+          <section class="panel" aria-labelledby="activity-title">
+            <header class="panel__header">
+              <h2 id="activity-title">Recent activity</h2>
+            </header>
+            <ul class="activity">
+              <li class="activity__item">
+                Edited <a href="note-details.html#eigenvalues">Eigenvalues and eigenvectors</a>
+                <time datetime="2026-12-23">23 December 2026</time>
+              </li>
+              <li class="activity__item">
+                Edited <a href="note-details.html#database-normalization">Database normalization rules</a>
+                <time datetime="2026-12-22">22 December 2026</time>
+              </li>
+              <li class="activity__item">
+                Created <a href="note-details.html#eigenvalues">Eigenvalues and eigenvectors</a>
+                <time datetime="2026-12-21">21 December 2026</time>
+              </li>
+              <li class="activity__item">
+                Edited <a href="note-details.html#exam-timetable">Final exam timetable</a>
+                <time datetime="2026-12-20">20 December 2026</time>
+              </li>
+              <li class="activity__item">
+                Created <a href="note-details.html#binary-search">Binary search mistakes to avoid</a>
+                <time datetime="2026-12-18">18 December 2026</time>
+              </li>
+              <li class="activity__item">
+                Created <a href="note-details.html#exam-timetable">Final exam timetable</a>
+                <time datetime="2026-12-15">15 December 2026</time>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Category overview -->
+          <section class="panel" aria-labelledby="categories-title">
+            <header class="panel__header">
+              <h2 id="categories-title">Category overview</h2>
+              <a href="categories.html">All categories</a>
+            </header>
+            <ul class="category-overview">
+              <li class="category-overview__item"><a class="category-overview__link" href="categories.html#personal">Personal <span class="category-overview__count">1</span></a></li>
+              <li class="category-overview__item"><a class="category-overview__link" href="categories.html#education">Education <span class="category-overview__count">2</span></a></li>
+              <li class="category-overview__item"><a class="category-overview__link" href="categories.html#programming">Programming <span class="category-overview__count">2</span></a></li>
+              <li class="category-overview__item"><a class="category-overview__link" href="categories.html#business">Business <span class="category-overview__count">1</span></a></li>
+              <li class="category-overview__item"><a class="category-overview__link" href="categories.html#technology">Technology <span class="category-overview__count">1</span></a></li>
+              <li class="category-overview__item"><a class="category-overview__link" href="categories.html#important">Important <span class="category-overview__count">1</span></a></li>
+              <li class="category-overview__item"><a class="category-overview__link" href="categories.html#research">Research <span class="category-overview__count">2</span></a></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Academic frontend project. All notes, names and dates are sample content, and nothing you enter is saved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

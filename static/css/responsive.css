@@ -1,0 +1,534 @@
+/* ==========================================================================
+   responsive.css
+   All media queries, loaded last on every page. The base styles describe the
+   desktop layout; each step below adjusts it for a smaller screen.
+
+   1. Small laptops     up to 1180px
+   2. Tablets           up to 900px   sidebar becomes a menu
+   3. Mobile phones     up to 600px   single column
+   4. Fallback for browsers without the popover attribute
+   5. Touch input
+   ========================================================================== */
+
+
+/* 1. Small laptops
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  :root {
+    --sidebar-width: 204px;
+    --space-8: 24px;
+  }
+
+  .topbar__search {
+    width: 260px;
+  }
+
+  /* Category and dates move under the note text. */
+  .note-item {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "star text     actions"
+      ".    category dates";
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .note-item .star {
+    grid-area: star;
+  }
+
+  .note-item__text {
+    grid-area: text;
+  }
+
+  .note-item__category {
+    grid-area: category;
+    justify-self: start;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .note-item__dates {
+    grid-area: dates;
+    text-align: right;
+  }
+
+  .note-item__dates span:last-child {
+    display: none;
+  }
+
+  .note-item .actions {
+    grid-area: actions;
+  }
+
+  .categories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .categories .view-group {
+    max-width: 560px;
+  }
+
+  .note-details {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+}
+
+
+/* 2. Tablets
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .app {
+    display: block;
+    background: none;
+  }
+
+  /* Top bar: a navy row with the menu, then a white row with the title.
+     The gradient has a hard edge, so it draws two flat color bands. */
+  .topbar {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    background: linear-gradient(var(--navy) 56px, var(--surface) 56px);
+  }
+
+  .topbar .brand {
+    height: 56px;
+    padding: 0 var(--space-5);
+    background: none;
+  }
+
+  .topbar__user {
+    grid-area: 1 / 2;
+    padding: 0 var(--space-3);
+    color: #FFFFFF;
+  }
+
+  .topbar__initials {
+    background: #FFFFFF;
+    color: var(--navy);
+  }
+
+  .topbar__user:focus-visible {
+    outline-color: #FFFFFF;
+  }
+
+  .menu-button {
+    display: block;
+    grid-area: 1 / 3;
+    min-height: 40px;
+    margin-right: var(--space-5);
+    padding: 0 var(--space-4);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: var(--radius);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .menu-button:hover {
+    background: var(--navy-light);
+  }
+
+  .menu-button:focus-visible {
+    outline-color: #FFFFFF;
+  }
+
+  .topbar__title {
+    grid-area: 2 / 1;
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .topbar__search {
+    grid-area: 2 / 2 / auto / span 2;
+    margin: var(--space-2) var(--space-5) var(--space-2) 0;
+  }
+
+  /* The sidebar is now a real popover: hidden until the menu button opens it. */
+  .sidebar {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(290px, 86vw);
+    height: 100%;
+    padding: var(--space-4);
+  }
+
+  .sidebar:not(:popover-open) {
+    display: none;
+  }
+
+  .sidebar::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+  }
+
+  .sidebar__close {
+    display: block;
+    align-self: flex-end;
+    min-height: 40px;
+    margin-bottom: var(--space-3);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .sidebar__close:hover {
+    background: var(--navy-light);
+  }
+
+  .sidebar__close:focus-visible {
+    outline-color: #FFFFFF;
+  }
+
+  .sidebar__link {
+    padding: 11px var(--space-3);
+  }
+
+  .main,
+  .footer {
+    padding-right: var(--space-5);
+    padding-left: var(--space-5);
+  }
+
+  :target {
+    scroll-margin-top: var(--space-5);
+  }
+
+  /* Dashboard */
+  .welcome {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Note details: information moves below the note. */
+  .note-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-details__side {
+    padding: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .note-details__side .details-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .note-details__side .button-row {
+    display: flex;
+  }
+
+  /* Login page: the navy column becomes a short header. */
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .auth-intro {
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .auth-intro__body,
+  .auth-intro__credit {
+    display: none;
+  }
+
+  .auth-main {
+    justify-content: flex-start;
+    padding-top: var(--space-8);
+  }
+}
+
+
+/* 3. Mobile phones
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .topbar__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .topbar .brand,
+  .topbar__title {
+    padding-left: var(--space-4);
+  }
+
+  .topbar__title {
+    grid-area: 2 / 1 / auto / span 3;
+  }
+
+  .menu-button {
+    margin-right: var(--space-4);
+  }
+
+  .topbar__search {
+    grid-area: 3 / 1 / auto / span 3;
+    width: auto;
+    margin: 0 var(--space-4) var(--space-3);
+  }
+
+  .main,
+  .footer {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .main {
+    padding-top: var(--space-5);
+  }
+
+  .page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .message {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  /* Dashboard */
+  .summary {
+    gap: var(--space-3);
+  }
+
+  .summary__card {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .welcome .button {
+    flex: 1 1 calc(50% - var(--space-2));
+  }
+
+  .dashboard-columns th,
+  .dashboard-columns td {
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
+  }
+
+  .dashboard-columns th:first-child {
+    padding-left: var(--space-4);
+  }
+
+  .dashboard-columns td:last-child,
+  .dashboard-columns thead th:last-child {
+    padding-right: var(--space-4);
+  }
+
+  .recent-note {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+
+  .recent-note__preview {
+    white-space: normal;
+  }
+
+  .recent-note__date,
+  .recent-note__category {
+    text-align: left;
+  }
+
+  .activity,
+  .category-overview {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  /* Notes list: actions move to their own row. */
+  .note-item {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "star text     text"
+      ".    category dates"
+      ".    actions  actions";
+    padding: var(--space-4);
+  }
+
+  .note-item .actions {
+    margin: 0 0 0 -6px;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .filters .field {
+    width: auto;
+  }
+
+  .note-count,
+  .search-note,
+  .panel__header,
+  .panel__footer {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .note-details__main,
+  .note-details__side,
+  .note-editor,
+  .profile__form {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .note-details__title {
+    font-size: 21px;
+  }
+
+  .form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-editor__category {
+    max-width: none;
+  }
+
+  .form__actions .button,
+  .note-details__side .button {
+    flex: 1;
+  }
+
+  /* Category table: each row becomes a small block. */
+  .category-table thead {
+    display: none;
+  }
+
+  .category-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .category-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .category-table tbody tr > * {
+    padding: 0;
+    border: 0;
+  }
+
+  .category-table .table__number {
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .category-table .table__number::before {
+    content: "Notes: ";
+  }
+
+  .category-table__description,
+  .category-table__actions {
+    grid-column: 1 / -1;
+  }
+
+  .category-table__description {
+    grid-row: 2;
+    font-size: 14px;
+  }
+
+  /* Profile */
+  .profile__header {
+    flex-wrap: wrap;
+    padding: var(--space-4);
+  }
+
+  .profile__header .button-row {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .profile__header .button {
+    flex: 1;
+  }
+
+  .profile__list {
+    padding: var(--space-1) var(--space-4);
+  }
+
+  .profile__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-main {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .auth-intro {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+}
+
+
+/* 4. Fallback for browsers without the popover attribute
+   The menu is shown in the page instead of being opened by the button.
+   ========================================================================== */
+
+@supports not selector(:popover-open) {
+  @media (max-width: 900px) {
+    .sidebar {
+      display: block;
+      position: static;
+      width: auto;
+      height: auto;
+    }
+
+    .menu-button,
+    .sidebar__close {
+      display: none;
+    }
+  }
+}
+
+
+/* 5. Touch input
+   Larger targets, and 16px fields so that phones do not zoom in on focus.
+   ========================================================================== */
+
+@media (pointer: coarse) {
+  .button,
+  .input,
+  .filters .checkbox {
+    min-height: 44px;
+  }
+
+  .input {
+    font-size: 16px;
+  }
+
+  .actions a {
+    padding: 10px var(--space-3);
+  }
+
+  .star {
+    width: 24px;
+    height: 24px;
+  }
+}

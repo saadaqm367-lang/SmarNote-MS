@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Note | Smart Notes Management System</title>
+  <meta name="description" content="Form for editing an existing sample note.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23172B4D'/%3E%3Cpath%20d='M9%2012h14M9%2019h8'%20stroke='%23fff'%20stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/forms.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span class="brand__mark" aria-hidden="true"></span>Smart Notes</a>
+      <h1 class="topbar__title">Edit Note</h1>
+      <a class="topbar__user" href="profile.html">
+        <span class="topbar__initials" aria-hidden="true">LH</span>
+        <span class="topbar__name">Layla Hassan</span>
+      </a>
+      <button class="menu-button" type="button" popovertarget="sidebar">Menu</button>
+    </header>
+
+    <!-- Sidebar navigation. On small screens the Menu button opens it. -->
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation" popover>
+      <button class="sidebar__close" type="button" popovertarget="sidebar" popovertargetaction="hide">Close menu</button>
+      <ul class="sidebar__list">
+        <li><a class="sidebar__link" href="dashboard.html">Dashboard</a></li>
+        <li><a class="sidebar__link" href="notes.html" aria-current="true">All Notes <span class="sidebar__count">10</span></a></li>
+        <li><a class="sidebar__link" href="add-note.html">Add Note</a></li>
+        <li><a class="sidebar__link" href="categories.html">Categories <span class="sidebar__count">7</span></a></li>
+        <li><a class="sidebar__link" href="favorites.html">Favorites <span class="sidebar__count">4</span></a></li>
+      </ul>
+      <ul class="sidebar__list sidebar__list--account">
+        <li><a class="sidebar__link" href="profile.html">Profile</a></li>
+        <li><a class="sidebar__link" href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Page content -->
+    <main class="main" id="main-content">
+      <!--
+        One form for each sample note. The id in the page address selects the form,
+        for example edit-note.html#monthly-budget. Without an id, the first form is
+        shown. See "View switching" in style.css.
+      -->
+      <div class="view-group">
+
+        <section class="view panel note-editor" id="eigenvalues" aria-labelledby="eigenvalues-heading">
+          <h2 class="note-editor__title" id="eigenvalues-heading">Eigenvalues and eigenvectors</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-12-21">21 December 2026</time>. Last updated <time datetime="2026-12-23">23 December 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="eigenvalues-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="eigenvalues-title" value="Eigenvalues and eigenvectors" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="eigenvalues-category">Category</label>
+              <select class="input" id="eigenvalues-category">
+                <option value="personal">Personal</option>
+                <option value="education" selected>Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="eigenvalues-content">Note content</label>
+              <textarea class="input note-editor__content" id="eigenvalues-content" rows="14" required>An eigenvector keeps its direction when the matrix is applied to it; only its length or sign changes. The eigenvalue is the scale factor: Av = λv.
+
+Method
+1. Write A − λI by subtracting λ from each diagonal entry.
+2. Set the determinant equal to zero and solve for λ.
+3. For each λ, solve (A − λI)v = 0 to find the eigenvectors.
+
+Worked check
+For the matrix with rows (2, 1) and (1, 2), the characteristic equation is (2 − λ)² − 1 = 0, so λ = 1 or λ = 3. The eigenvectors are (1, −1) and (1, 1).
+
+Quick check for the exam: the eigenvalues must add up to the trace. Here 1 + 3 = 4 and 2 + 2 = 4.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#eigenvalues">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="database-normalization" aria-labelledby="database-normalization-heading">
+          <h2 class="note-editor__title" id="database-normalization-heading">Database normalization rules</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-12-04">4 December 2026</time>. Last updated <time datetime="2026-12-22">22 December 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="database-normalization-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="database-normalization-title" value="Database normalization rules" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="database-normalization-category">Category</label>
+              <select class="input" id="database-normalization-category">
+                <option value="personal">Personal</option>
+                <option value="education" selected>Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="database-normalization-content">Note content</label>
+              <textarea class="input note-editor__content" id="database-normalization-content" rows="14" required>Summary of the week 9 lecture, rewritten in my own words for the exam.
+
+First normal form
+Every column holds one value and every row can be identified by a key. A phone column containing two numbers breaks the rule; the numbers belong in their own table.
+
+Second normal form
+The table is in first normal form and every non-key column depends on the whole key. In an enrolment table keyed by student and course, the course title depends on the course alone, so it moves out.
+
+Third normal form
+No non-key column depends on another non-key column. If a student row stores both the department and the department office, the office belongs in the department table.
+
+Check before submitting the lab: can I change one fact by editing exactly one row?</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#database-normalization">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="exam-timetable" aria-labelledby="exam-timetable-heading">
+          <h2 class="note-editor__title" id="exam-timetable-heading">Final exam timetable</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-12-15">15 December 2026</time>. Last updated <time datetime="2026-12-20">20 December 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="exam-timetable-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="exam-timetable-title" value="Final exam timetable" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="exam-timetable-category">Category</label>
+              <select class="input" id="exam-timetable-category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important" selected>Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="exam-timetable-content">Note content</label>
+              <textarea class="input note-editor__content" id="exam-timetable-content" rows="14" required>Copied from the department notice board on 15 December. Check the board again the day before each exam.
+
+- Database Systems: Monday 11 January, 09:00, Hall B
+- Linear Algebra: Thursday 14 January, 13:00, Room 204
+- Algorithms: Monday 18 January, 09:00, Hall A
+- Research Methods: Wednesday 20 January, 11:00, Room 118
+
+Bring the student card and two pens. Calculators are allowed for Linear Algebra only.
+
+Arrive 20 minutes early for Hall B, because the front rows are filled first.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#exam-timetable">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="binary-search" aria-labelledby="binary-search-heading">
+          <h2 class="note-editor__title" id="binary-search-heading">Binary search mistakes to avoid</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-12-18">18 December 2026</time>. Last updated <time datetime="2026-12-18">18 December 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="binary-search-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="binary-search-title" value="Binary search mistakes to avoid" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="binary-search-category">Category</label>
+              <select class="input" id="binary-search-category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming" selected>Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="binary-search-content">Note content</label>
+              <textarea class="input note-editor__content" id="binary-search-content" rows="14" required>The idea is simple, but I lost marks on the boundaries twice. These are the points to check every time.
+
+- The list must already be sorted. Sorting it first can cost more than a linear search if there is only one lookup.
+- With an inclusive right boundary, the loop runs while left is less than or equal to right.
+- After a comparison, move to middle + 1 or middle − 1. Reusing middle can loop forever.
+- Return a clear “not found” value instead of the last index checked.
+
+Test with an empty list, one item, the first item, the last item and a missing value.
+
+Each step halves the search area, so one million items need at most 20 comparisons.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#binary-search">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="css-grid-patterns" aria-labelledby="css-grid-patterns-heading">
+          <h2 class="note-editor__title" id="css-grid-patterns-heading">CSS Grid patterns I reuse</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-11-09">9 November 2026</time>. Last updated <time datetime="2026-12-14">14 December 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="css-grid-patterns-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="css-grid-patterns-title" value="CSS Grid patterns I reuse" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="css-grid-patterns-category">Category</label>
+              <select class="input" id="css-grid-patterns-category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming" selected>Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="css-grid-patterns-content">Note content</label>
+              <textarea class="input note-editor__content" id="css-grid-patterns-content" rows="14" required>Three layouts that cover most of the pages I build.
+
+Sidebar and content
+grid-template-columns: 240px minmax(0, 1fr). The minmax(0, 1fr) part stops long words and wide tables from pushing the page sideways.
+
+Columns that wrap without media queries
+repeat(auto-fit, minmax(240px, 1fr)) fits as many columns as the space allows.
+
+Form rows
+Two equal columns on wide screens and one column below 600px. Keep the label above the input so both sizes read the same way.
+
+Use Grid when rows and columns both matter. Use Flexbox for a single row of buttons or links.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#css-grid-patterns">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="monthly-budget" aria-labelledby="monthly-budget-heading">
+          <h2 class="note-editor__title" id="monthly-budget-heading">Monthly budget</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-10-17">17 October 2026</time>. Last updated <time datetime="2026-12-12">12 December 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="monthly-budget-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="monthly-budget-title" value="Monthly budget" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="monthly-budget-category">Category</label>
+              <select class="input" id="monthly-budget-category">
+                <option value="personal" selected>Personal</option>
+                <option value="education">Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="monthly-budget-content">Note content</label>
+              <textarea class="input note-editor__content" id="monthly-budget-content" rows="14" required>Plan for a normal month during the semester. All amounts are in dollars.
+
+- Rent and utilities: 320
+- Food: 180
+- Transport: 45
+- Phone and internet: 25
+- Books and printing: 30
+- Savings: 50
+
+Total: 650.
+
+December needs 40 more for the bus ticket home. Take it from savings, not from food.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#monthly-budget">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="reading-notes-memory" aria-labelledby="reading-notes-memory-heading">
+          <h2 class="note-editor__title" id="reading-notes-memory-heading">Reading notes: note-taking and memory</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-11-12">12 November 2026</time>. Last updated <time datetime="2026-12-02">2 December 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="reading-notes-memory-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="reading-notes-memory-title" value="Reading notes: note-taking and memory" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="reading-notes-memory-category">Category</label>
+              <select class="input" id="reading-notes-memory-category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research" selected>Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="reading-notes-memory-content">Note content</label>
+              <textarea class="input note-editor__content" id="reading-notes-memory-content" rows="14" required>Sources for the introduction of the research methods report.
+
+- Mueller and Oppenheimer (2014): students who wrote by hand did better on conceptual questions than students who typed. Typed notes contained more word-for-word copying.
+- Urry et al. (2021): a direct replication that did not find the same advantage. Cite both papers, not only the first.
+- Karpicke and Blunt (2011): recalling a text from memory led to better learning than drawing concept maps of it.
+
+Working argument: the tool matters less than what is done with the notes afterwards. Reviewing and self-testing should be the centre of the report.
+
+Still to find: a study about organizing notes by category.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#reading-notes-memory">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="cafe-website-brief" aria-labelledby="cafe-website-brief-heading">
+          <h2 class="note-editor__title" id="cafe-website-brief-heading">Café website brief</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-11-19">19 November 2026</time>. Last updated <time datetime="2026-11-26">26 November 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="cafe-website-brief-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="cafe-website-brief-title" value="Café website brief" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="cafe-website-brief-category">Category</label>
+              <select class="input" id="cafe-website-brief-category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming">Programming</option>
+                <option value="business" selected>Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cafe-website-brief-content">Note content</label>
+              <textarea class="input note-editor__content" id="cafe-website-brief-content" rows="14" required>First meeting with the café owner, 19 November. Practice project for the business communication module.
+
+- Goal: customers can check the menu and opening hours on a phone.
+- Pages: home, menu, location and contact. No online ordering in the first version.
+- Content: the owner sends the menu text and eight photos by 30 November.
+- Budget: fixed price, paid in two parts.
+
+Questions to confirm: who updates the menu when prices change, and is the current domain name still registered?</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#cafe-website-brief">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="usability-test-questions" aria-labelledby="usability-test-questions-heading">
+          <h2 class="note-editor__title" id="usability-test-questions-heading">Usability test questions</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-11-24">24 November 2026</time>. Last updated <time datetime="2026-11-24">24 November 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="usability-test-questions-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="usability-test-questions-title" value="Usability test questions" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="usability-test-questions-category">Category</label>
+              <select class="input" id="usability-test-questions-category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research" selected>Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="usability-test-questions-content">Note content</label>
+              <textarea class="input note-editor__content" id="usability-test-questions-content" rows="14" required>Five participants, about 15 minutes each. Give the tasks first and ask for opinions afterwards.
+
+1. Find the note about the exam timetable.
+2. Add a note to the Research category.
+3. Mark any note as a favorite.
+4. Find every note created in November.
+
+After the tasks
+- What was harder than you expected?
+- Where did you look first for the search box?
+- What would stop you from using this every week?
+
+Record the time for each task and any wrong turns. Do not help unless a participant asks twice.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#usability-test-questions">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="view panel note-editor" id="coursework-backup" aria-labelledby="coursework-backup-heading">
+          <h2 class="note-editor__title" id="coursework-backup-heading">Backup plan for coursework</h2>
+          <p class="note-editor__intro muted">Created <time datetime="2026-10-28">28 October 2026</time>. Last updated <time datetime="2026-11-05">5 November 2026</time>. Changes are not saved in this demonstration.</p>
+          <form class="form" action="notes.html#note-updated">
+            <div class="field">
+              <label class="field__label" for="coursework-backup-title">Note title</label>
+              <input class="input note-editor__heading" type="text" id="coursework-backup-title" value="Backup plan for coursework" maxlength="80" required>
+            </div>
+            <div class="field note-editor__category">
+              <label class="field__label" for="coursework-backup-category">Category</label>
+              <select class="input" id="coursework-backup-category">
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology" selected>Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="coursework-backup-content">Note content</label>
+              <textarea class="input note-editor__content" id="coursework-backup-content" rows="14" required>Follows the 3-2-1 rule: three copies, on two types of storage, with one kept somewhere else.
+
+- Working copy on the laptop.
+- Second copy on the external drive, every Friday evening.
+- Third copy in cloud storage, synced automatically.
+
+Code projects also go to GitHub after each working session. A synced folder is not a full backup: a file deleted on the laptop is deleted in the cloud as well.
+
+Test a restore once a month by opening one old file from the external drive.</textarea>
+            </div>
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">Update Note</button>
+              <a class="button" href="note-details.html#coursework-backup">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Academic frontend project. All notes, names and dates are sample content, and nothing you enter is saved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Notes | Smart Notes Management System</title>
+  <meta name="description" content="All sample notes with search, category, date and favorite filters.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23172B4D'/%3E%3Cpath%20d='M9%2012h14M9%2019h8'%20stroke='%23fff'%20stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/forms.css">
+  <link rel="stylesheet" href="static/css/notes.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span class="brand__mark" aria-hidden="true"></span>Smart Notes</a>
+      <h1 class="topbar__title">All Notes</h1>
+      <a class="topbar__user" href="profile.html">
+        <span class="topbar__initials" aria-hidden="true">LH</span>
+        <span class="topbar__name">Layla Hassan</span>
+      </a>
+      <button class="menu-button" type="button" popovertarget="sidebar">Menu</button>
+    </header>
+
+    <!-- Sidebar navigation. On small screens the Menu button opens it. -->
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation" popover>
+      <button class="sidebar__close" type="button" popovertarget="sidebar" popovertargetaction="hide">Close menu</button>
+      <ul class="sidebar__list">
+        <li><a class="sidebar__link" href="dashboard.html">Dashboard</a></li>
+        <li><a class="sidebar__link" href="notes.html" aria-current="page">All Notes <span class="sidebar__count">10</span></a></li>
+        <li><a class="sidebar__link" href="add-note.html">Add Note</a></li>
+        <li><a class="sidebar__link" href="categories.html">Categories <span class="sidebar__count">7</span></a></li>
+        <li><a class="sidebar__link" href="favorites.html">Favorites <span class="sidebar__count">4</span></a></li>
+      </ul>
+      <ul class="sidebar__list sidebar__list--account">
+        <li><a class="sidebar__link" href="profile.html">Profile</a></li>
+        <li><a class="sidebar__link" href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Page content -->
+    <main class="main" id="main-content">
+      <!-- Demonstration messages: opened by the note forms and the delete confirmation -->
+      <p class="message" id="note-saved" role="status">
+        <span><strong>Note form complete.</strong> This is a frontend demonstration, so the new note was not saved.</span>
+        <a href="notes.html">Close</a>
+      </p>
+      <p class="message" id="note-updated" role="status">
+        <span><strong>Edit form complete.</strong> This is a frontend demonstration, so the note was not changed.</span>
+        <a href="notes.html">Close</a>
+      </p>
+      <p class="message" id="note-deleted" role="status">
+        <span><strong>Delete confirmed.</strong> This is a frontend demonstration, so the note is still in the list.</span>
+        <a href="notes.html">Close</a>
+      </p>
+
+      <div class="page-intro">
+        <p class="page-intro__text">Ten sample notes, sorted by the date of the last update.</p>
+        <a class="button button--primary" href="add-note.html">Add note</a>
+      </div>
+
+      <!-- Search. Submitting opens the example results further down this page. -->
+      <form class="notes-search" action="notes.html#search-results" role="search">
+        <div class="field">
+          <label class="field__label" for="notes-search">Search notes</label>
+          <input class="input" type="search" id="notes-search" placeholder="Title or text" required>
+        </div>
+        <button class="button" type="submit">Search</button>
+      </form>
+
+      <div class="view-group">
+
+        <!-- View 1: every note, with working CSS filters -->
+        <section class="view panel notes-browser" id="all-notes" aria-label="All notes">
+          <form class="filters" aria-label="Filter notes" autocomplete="off">
+            <div class="field">
+              <label class="field__label" for="filter-category">Category</label>
+              <select class="input" id="filter-category">
+                <option value="">All categories</option>
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="programming">Programming</option>
+                <option value="business">Business</option>
+                <option value="technology">Technology</option>
+                <option value="important">Important</option>
+                <option value="research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="filter-month">Date created</label>
+              <select class="input" id="filter-month">
+                <option value="">Any date</option>
+                <option value="2026-12">December 2026</option>
+                <option value="2026-11">November 2026</option>
+                <option value="2026-10">October 2026</option>
+              </select>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" id="filter-favorites">
+              Favorites only
+            </label>
+            <button class="button filters__reset" type="reset">Clear filters</button>
+          </form>
+
+          <article class="note-item" data-category="education" data-month="2026-12">
+            <input class="star" type="checkbox" aria-label="Favorite: Eigenvalues and eigenvectors">
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#eigenvalues">Eigenvalues and eigenvectors</a></h2>
+              <p class="note-item__preview">An eigenvector keeps its direction when the matrix is applied to it; only its length or sign changes. The eigenvalue is the scale factor: Av = λv.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#education">Education</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-23">23 Dec 2026</time></span>
+              <span>Created <time datetime="2026-12-21">21 Dec 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#eigenvalues" aria-label="View: Eigenvalues and eigenvectors">View</a>
+              <a href="edit-note.html#eigenvalues" aria-label="Edit: Eigenvalues and eigenvectors">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-eigenvalues" aria-label="Delete: Eigenvalues and eigenvectors">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="education" data-month="2026-12">
+            <input class="star" type="checkbox" aria-label="Favorite: Database normalization rules" checked>
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#database-normalization">Database normalization rules</a></h2>
+              <p class="note-item__preview">Summary of the week 9 lecture, rewritten in my own words for the exam.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#education">Education</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
+              <span>Created <time datetime="2026-12-04">4 Dec 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#database-normalization" aria-label="View: Database normalization rules">View</a>
+              <a href="edit-note.html#database-normalization" aria-label="Edit: Database normalization rules">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-database-normalization" aria-label="Delete: Database normalization rules">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="important" data-month="2026-12">
+            <input class="star" type="checkbox" aria-label="Favorite: Final exam timetable" checked>
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#exam-timetable">Final exam timetable</a></h2>
+              <p class="note-item__preview">Copied from the department notice board on 15 December. Check the board again the day before each exam.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#important">Important</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span>
+              <span>Created <time datetime="2026-12-15">15 Dec 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#exam-timetable" aria-label="View: Final exam timetable">View</a>
+              <a href="edit-note.html#exam-timetable" aria-label="Edit: Final exam timetable">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-exam-timetable" aria-label="Delete: Final exam timetable">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="programming" data-month="2026-12">
+            <input class="star" type="checkbox" aria-label="Favorite: Binary search mistakes to avoid">
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#binary-search">Binary search mistakes to avoid</a></h2>
+              <p class="note-item__preview">The idea is simple, but I lost marks on the boundaries twice. These are the points to check every time.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#programming">Programming</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span>
+              <span>Created <time datetime="2026-12-18">18 Dec 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#binary-search" aria-label="View: Binary search mistakes to avoid">View</a>
+              <a href="edit-note.html#binary-search" aria-label="Edit: Binary search mistakes to avoid">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-binary-search" aria-label="Delete: Binary search mistakes to avoid">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="programming" data-month="2026-11">
+            <input class="star" type="checkbox" aria-label="Favorite: CSS Grid patterns I reuse" checked>
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#css-grid-patterns">CSS Grid patterns I reuse</a></h2>
+              <p class="note-item__preview">Three layouts that cover most of the pages I build.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#programming">Programming</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
+              <span>Created <time datetime="2026-11-09">9 Nov 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#css-grid-patterns" aria-label="View: CSS Grid patterns I reuse">View</a>
+              <a href="edit-note.html#css-grid-patterns" aria-label="Edit: CSS Grid patterns I reuse">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-css-grid-patterns" aria-label="Delete: CSS Grid patterns I reuse">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="personal" data-month="2026-10">
+            <input class="star" type="checkbox" aria-label="Favorite: Monthly budget">
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#monthly-budget">Monthly budget</a></h2>
+              <p class="note-item__preview">Plan for a normal month during the semester. All amounts are in dollars.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#personal">Personal</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-12">12 Dec 2026</time></span>
+              <span>Created <time datetime="2026-10-17">17 Oct 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#monthly-budget" aria-label="View: Monthly budget">View</a>
+              <a href="edit-note.html#monthly-budget" aria-label="Edit: Monthly budget">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-monthly-budget" aria-label="Delete: Monthly budget">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="research" data-month="2026-11">
+            <input class="star" type="checkbox" aria-label="Favorite: Reading notes: note-taking and memory" checked>
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#reading-notes-memory">Reading notes: note-taking and memory</a></h2>
+              <p class="note-item__preview">Sources for the introduction of the research methods report.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#research">Research</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-02">2 Dec 2026</time></span>
+              <span>Created <time datetime="2026-11-12">12 Nov 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#reading-notes-memory" aria-label="View: Reading notes: note-taking and memory">View</a>
+              <a href="edit-note.html#reading-notes-memory" aria-label="Edit: Reading notes: note-taking and memory">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-reading-notes-memory" aria-label="Delete: Reading notes: note-taking and memory">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="business" data-month="2026-11">
+            <input class="star" type="checkbox" aria-label="Favorite: Café website brief">
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#cafe-website-brief">Café website brief</a></h2>
+              <p class="note-item__preview">First meeting with the café owner, 19 November. Practice project for the business communication module.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#business">Business</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-11-26">26 Nov 2026</time></span>
+              <span>Created <time datetime="2026-11-19">19 Nov 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#cafe-website-brief" aria-label="View: Café website brief">View</a>
+              <a href="edit-note.html#cafe-website-brief" aria-label="Edit: Café website brief">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-cafe-website-brief" aria-label="Delete: Café website brief">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="research" data-month="2026-11">
+            <input class="star" type="checkbox" aria-label="Favorite: Usability test questions">
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#usability-test-questions">Usability test questions</a></h2>
+              <p class="note-item__preview">Five participants, about 15 minutes each. Give the tasks first and ask for opinions afterwards.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#research">Research</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-11-24">24 Nov 2026</time></span>
+              <span>Created <time datetime="2026-11-24">24 Nov 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#usability-test-questions" aria-label="View: Usability test questions">View</a>
+              <a href="edit-note.html#usability-test-questions" aria-label="Edit: Usability test questions">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-usability-test-questions" aria-label="Delete: Usability test questions">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="technology" data-month="2026-10">
+            <input class="star" type="checkbox" aria-label="Favorite: Backup plan for coursework">
+            <div class="note-item__text">
+              <h2 class="note-item__title"><a href="note-details.html#coursework-backup">Backup plan for coursework</a></h2>
+              <p class="note-item__preview">Follows the 3-2-1 rule: three copies, on two types of storage, with one kept somewhere else.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#technology">Technology</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-11-05">5 Nov 2026</time></span>
+              <span>Created <time datetime="2026-10-28">28 Oct 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#coursework-backup" aria-label="View: Backup plan for coursework">View</a>
+              <a href="edit-note.html#coursework-backup" aria-label="Edit: Backup plan for coursework">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-coursework-backup" aria-label="Delete: Backup plan for coursework">Delete</a>
+            </p>
+          </article>
+
+          <!-- The number of visible notes is written by a CSS counter (notes.css, part 4) -->
+          <p class="note-count"></p>
+        </section>
+
+        <!-- View 2: search results layout -->
+        <section class="view panel" id="search-results" aria-labelledby="results-title">
+          <header class="panel__header">
+            <h2 id="results-title">Search results</h2>
+            <a href="notes.html#all-notes">Back to all notes</a>
+          </header>
+          <p class="search-note">Keyword search needs a script or a server, so this page always shows one fixed example: the four sample notes that contain “exam”.</p>
+
+          <article class="note-item" data-category="education" data-month="2026-12">
+            <input class="star" type="checkbox" aria-label="Favorite: Eigenvalues and eigenvectors">
+            <div class="note-item__text">
+              <h3 class="note-item__title"><a href="note-details.html#eigenvalues">Eigenvalues and eigenvectors</a></h3>
+              <p class="note-item__preview">Quick check for the <mark>exam</mark>: the eigenvalues must add up to the trace.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#education">Education</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-23">23 Dec 2026</time></span>
+              <span>Created <time datetime="2026-12-21">21 Dec 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#eigenvalues" aria-label="View: Eigenvalues and eigenvectors">View</a>
+              <a href="edit-note.html#eigenvalues" aria-label="Edit: Eigenvalues and eigenvectors">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-eigenvalues" aria-label="Delete: Eigenvalues and eigenvectors">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="education" data-month="2026-12">
+            <input class="star" type="checkbox" aria-label="Favorite: Database normalization rules" checked>
+            <div class="note-item__text">
+              <h3 class="note-item__title"><a href="note-details.html#database-normalization">Database normalization rules</a></h3>
+              <p class="note-item__preview">Summary of the week 9 lecture, rewritten in my own words for the <mark>exam</mark>.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#education">Education</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
+              <span>Created <time datetime="2026-12-04">4 Dec 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#database-normalization" aria-label="View: Database normalization rules">View</a>
+              <a href="edit-note.html#database-normalization" aria-label="Edit: Database normalization rules">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-database-normalization" aria-label="Delete: Database normalization rules">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="important" data-month="2026-12">
+            <input class="star" type="checkbox" aria-label="Favorite: Final exam timetable" checked>
+            <div class="note-item__text">
+              <h3 class="note-item__title"><a href="note-details.html#exam-timetable">Final exam timetable</a></h3>
+              <p class="note-item__preview">Check the board again the day before each <mark>exam</mark>.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#important">Important</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-12-20">20 Dec 2026</time></span>
+              <span>Created <time datetime="2026-12-15">15 Dec 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#exam-timetable" aria-label="View: Final exam timetable">View</a>
+              <a href="edit-note.html#exam-timetable" aria-label="Edit: Final exam timetable">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-exam-timetable" aria-label="Delete: Final exam timetable">Delete</a>
+            </p>
+          </article>
+
+          <article class="note-item" data-category="research" data-month="2026-11">
+            <input class="star" type="checkbox" aria-label="Favorite: Usability test questions">
+            <div class="note-item__text">
+              <h3 class="note-item__title"><a href="note-details.html#usability-test-questions">Usability test questions</a></h3>
+              <p class="note-item__preview">Find the note about the <mark>exam</mark> timetable.</p>
+            </div>
+            <a class="note-item__category" href="categories.html#research">Research</a>
+            <p class="note-item__dates">
+              <span>Updated <time datetime="2026-11-24">24 Nov 2026</time></span>
+              <span>Created <time datetime="2026-11-24">24 Nov 2026</time></span>
+            </p>
+            <p class="actions">
+              <a href="note-details.html#usability-test-questions" aria-label="View: Usability test questions">View</a>
+              <a href="edit-note.html#usability-test-questions" aria-label="Edit: Usability test questions">Edit</a>
+              <a class="actions__delete" href="note-details.html#delete-usability-test-questions" aria-label="Delete: Usability test questions">Delete</a>
+            </p>
+          </article>
+
+          <p class="panel__footer"><a href="#no-results">See the design for a search without results</a></p>
+        </section>
+
+        <!-- View 3: empty search results -->
+        <section class="view panel" id="no-results" aria-labelledby="empty-title">
+          <header class="panel__header">
+            <h2 id="empty-title">Search results</h2>
+            <a href="notes.html#all-notes">Back to all notes</a>
+          </header>
+          <div class="empty-state">
+            <h3>No notes contain “photosynthesis”</h3>
+            <p class="empty-state__text">Check the spelling, try a shorter word, or browse the full list and filter it by category.</p>
+            <p class="button-row">
+              <a class="button" href="notes.html#all-notes">Browse all notes</a>
+              <a class="button" href="add-note.html">Add note</a>
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Academic frontend project. All notes, names and dates are sample content, and nothing you enter is saved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,356 @@
+/* ==========================================================================
+   notes.css
+   Notes listing, search, filters, favorites and note details.
+   Used by notes.html, favorites.html and note-details.html.
+
+   1. Search and filter bar
+   2. Note list
+   3. Filtering without JavaScript
+   4. Note counter
+   5. Search results and empty states
+   6. Favorites page
+   7. Note details
+   8. Delete confirmation
+   ========================================================================== */
+
+
+/* 1. Search and filter bar
+   ========================================================================== */
+
+.notes-search {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.notes-search .field {
+  flex: 1;
+  max-width: 480px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.filters .field {
+  width: 190px;
+}
+
+.filters .checkbox {
+  min-height: 38px;
+}
+
+.filters__reset {
+  margin-left: auto;
+}
+
+
+/* 2. Note list
+   ========================================================================== */
+
+.note-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 100px 150px auto;
+  align-items: start;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.note-item:hover {
+  background: #FBFCFD;
+}
+
+.note-item .star {
+  margin-top: 1px;
+}
+
+.note-item__title {
+  font-size: 16px;
+}
+
+.note-item__title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.note-item__title a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+/* Limit the preview to two lines. */
+.note-item__preview {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.note-item__category {
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.note-item__category:hover {
+  text-decoration: underline;
+}
+
+.note-item__dates {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.note-item__dates span {
+  display: block;
+}
+
+.note-item .actions {
+  margin: -3px -6px 0 0;
+}
+
+
+/* 3. Filtering without JavaScript
+   Each note carries data-category and data-month attributes. :has() reads the
+   selected option, and every note with a different value is hidden. The three
+   filters can be combined because each rule only hides notes.
+   ========================================================================== */
+
+.notes-browser:has([value="personal"]:checked) .note-item:not([data-category="personal"]),
+.notes-browser:has([value="education"]:checked) .note-item:not([data-category="education"]),
+.notes-browser:has([value="programming"]:checked) .note-item:not([data-category="programming"]),
+.notes-browser:has([value="business"]:checked) .note-item:not([data-category="business"]),
+.notes-browser:has([value="technology"]:checked) .note-item:not([data-category="technology"]),
+.notes-browser:has([value="important"]:checked) .note-item:not([data-category="important"]),
+.notes-browser:has([value="research"]:checked) .note-item:not([data-category="research"]) {
+  display: none;
+}
+
+.notes-browser:has([value="2026-12"]:checked) .note-item:not([data-month="2026-12"]),
+.notes-browser:has([value="2026-11"]:checked) .note-item:not([data-month="2026-11"]),
+.notes-browser:has([value="2026-10"]:checked) .note-item:not([data-month="2026-10"]) {
+  display: none;
+}
+
+/* Uses the current state of each star, including stars changed on the page. */
+.notes-browser:has(#filter-favorites:checked) .note-item:not(:has(.star:checked)) {
+  display: none;
+}
+
+
+/* 4. Note counter
+   Hidden notes are not counted by CSS counters, so the total always matches
+   the visible list. The custom counter style turns the number into a sentence
+   and gives zero its own message. Add a line here when adding an 11th note.
+   ========================================================================== */
+
+@counter-style notes-shown {
+  system: fixed 0;
+  symbols:
+    "No notes match these filters. Use Clear filters to see every note."
+    "1 note shown"
+    "2 notes shown"
+    "3 notes shown"
+    "4 notes shown"
+    "5 notes shown"
+    "6 notes shown"
+    "7 notes shown"
+    "8 notes shown"
+    "9 notes shown"
+    "10 notes shown";
+}
+
+.notes-browser {
+  counter-reset: notes;
+}
+
+.notes-browser .note-item {
+  counter-increment: notes;
+}
+
+.note-count {
+  padding: var(--space-3) var(--space-5);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.note-count::before {
+  content: counter(notes, notes-shown);
+}
+
+
+/* 5. Search results and empty states
+   ========================================================================== */
+
+.note-item mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: #FDF0C4;
+  color: var(--text);
+}
+
+.search-note {
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.panel__footer {
+  padding: var(--space-3) var(--space-5);
+  font-size: 14px;
+}
+
+.empty-state {
+  padding: 40px var(--space-5);
+}
+
+.empty-state__text {
+  max-width: 60ch;
+  margin: var(--space-2) 0 var(--space-5);
+  color: var(--text-secondary);
+}
+
+
+/* 6. Favorites page
+   Clearing a star hides the note. When no star is left, the empty state
+   replaces the list.
+   ========================================================================== */
+
+.favorites .note-item:not(:has(.star:checked)) {
+  display: none;
+}
+
+.favorites .empty-state {
+  display: none;
+}
+
+.favorites:not(:has(.star:checked)) .empty-state {
+  display: block;
+}
+
+.favorites .note-item:last-of-type {
+  border-bottom: 0;
+}
+
+
+/* 7. Note details
+   ========================================================================== */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+}
+
+.note-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+}
+
+.note-details__main {
+  padding: var(--space-8);
+}
+
+.note-details__title {
+  margin-bottom: var(--space-5);
+  font-size: 24px;
+}
+
+.note-details__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  height: 100%;
+  padding: var(--space-8) var(--space-6);
+  border-left: 1px solid var(--border);
+}
+
+.note-details__side .button-row {
+  display: grid;
+}
+
+/* Full note text, set for comfortable reading. */
+.note-content {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.note-content > * + * {
+  margin-top: var(--space-4);
+}
+
+.note-content h3 {
+  margin-top: var(--space-6);
+  font-size: 16px;
+}
+
+.note-content h3 + * {
+  margin-top: var(--space-1);
+}
+
+.note-content ul,
+.note-content ol {
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.note-content ol {
+  list-style: decimal;
+}
+
+.note-content li + li {
+  margin-top: 6px;
+}
+
+.note-content li::marker {
+  color: var(--text-secondary);
+}
+
+/* Label and value pairs. Also used on the profile page. */
+.details-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.details-list dt {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+
+/* 8. Delete confirmation
+   Opened by links such as note-details.html#delete-monthly-budget. The note
+   itself stays visible because its .view contains the target.
+   ========================================================================== */
+
+.delete-confirm {
+  display: none;
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--error);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.delete-confirm:target {
+  display: block;
+}
+
+.delete-confirm__text {
+  max-width: 68ch;
+  margin: var(--space-1) 0 var(--space-4);
+}

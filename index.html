@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Smart Notes Management System</title>
+  <meta name="description" content="Login and Sign Up page of the Smart Notes Management System, an academic HTML5 and CSS3 project.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23172B4D'/%3E%3Cpath%20d='M9%2012h14M9%2019h8'%20stroke='%23fff'%20stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/auth.css">
+  <link rel="stylesheet" href="static/css/forms.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body class="auth">
+
+  <header class="auth-intro">
+    <p class="brand"><span class="brand__mark" aria-hidden="true"></span>Smart Notes</p>
+    <div class="auth-intro__body">
+      <p class="auth-intro__statement">Keep every course note where you can find it.</p>
+      <p class="auth-intro__detail">Write notes, sort them into categories and mark the ones you need before an exam.</p>
+    </div>
+    <p class="auth-intro__credit">Academic frontend project built with HTML5 and CSS3.</p>
+  </header>
+
+  <main class="auth-main">
+    <h1 class="auth-main__project">Smart Notes Management System</h1>
+
+    <!--
+      Both forms are in this file. The links "Sign Up" and "Login" change the
+      id in the page address, and auth.css shows the section with that id.
+      The Login section must stay last: see part 3 of auth.css.
+
+      The fields have no "name" attribute on purpose. The browser still
+      validates them, but never adds what was typed to the page address.
+    -->
+
+    <!-- Sign Up form -->
+    <section class="auth-form" id="signup" aria-labelledby="signup-title">
+      <h2 class="auth-form__title" id="signup-title">Sign Up</h2>
+      <form class="form" action="index.html#signup-complete">
+        <div class="field">
+          <label class="field__label" for="signup-name">Full name</label>
+          <input class="input" type="text" id="signup-name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="signup-username">Username</label>
+          <input class="input" type="text" id="signup-username" autocomplete="username" minlength="3" aria-describedby="signup-username-hint" required>
+          <p class="field__hint" id="signup-username-hint">At least 3 characters.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="signup-email">Email address</label>
+          <input class="input" type="email" id="signup-email" autocomplete="email" placeholder="name@example.com" required>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="signup-password">Password</label>
+            <input class="input" type="password" id="signup-password" autocomplete="new-password" minlength="8" aria-describedby="signup-password-hint" required>
+            <p class="field__hint" id="signup-password-hint">At least 8 characters.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="signup-confirm">Confirm password</label>
+            <input class="input" type="password" id="signup-confirm" autocomplete="new-password" minlength="8" aria-describedby="signup-confirm-hint" required>
+            <p class="field__hint" id="signup-confirm-hint">Type it again.</p>
+          </div>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" required>
+          I agree to the Terms and Conditions
+        </label>
+        <button class="button button--primary auth-form__submit" type="submit">Create Account</button>
+      </form>
+      <p class="auth-form__switch">Already have an account? <a href="#login">Login</a></p>
+      <p class="auth-form__note">Demonstration form. No account is created and nothing you type is sent or stored.</p>
+    </section>
+
+    <!-- Shown after the Sign Up form passes the browser's validation -->
+    <section class="auth-form" id="signup-complete" aria-labelledby="complete-title">
+      <h2 class="auth-form__title" id="complete-title">Sign Up form complete</h2>
+      <p class="auth-form__complete"><strong>All required fields were filled in correctly.</strong> This is a frontend demonstration, so no account was created. You can continue with any username and password.</p>
+      <a class="button button--primary auth-form__submit" href="#login">Continue to Login</a>
+    </section>
+
+    <!-- Login form: visible when the page opens -->
+    <section class="auth-form" id="login" aria-labelledby="login-title">
+      <h2 class="auth-form__title" id="login-title">Login</h2>
+      <form class="form" action="dashboard.html">
+        <div class="field">
+          <label class="field__label" for="login-username">Username</label>
+          <input class="input" type="text" id="login-username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="login-password">Password</label>
+          <input class="input" type="password" id="login-password" autocomplete="current-password" required>
+        </div>
+        <div class="auth-form__options">
+          <label class="checkbox">
+            <input type="checkbox">
+            Remember me
+          </label>
+          <a href="#recovery">Forgot password?</a>
+        </div>
+        <p class="auth-form__recovery" id="recovery">Password recovery needs a server, so this link is a placeholder in the demonstration.</p>
+        <button class="button button--primary auth-form__submit" type="submit">Login</button>
+      </form>
+      <p class="auth-form__switch">Don't have an account? <a href="#signup">Sign Up</a></p>
+      <p class="auth-form__note">Demonstration form. Any username and password opens the dashboard. Nothing is checked, sent or stored.</p>
+    </section>
+  </main>
+
+</body>
+</html>

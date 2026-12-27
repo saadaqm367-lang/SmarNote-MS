@@ -1,0 +1,152 @@
+/* ==========================================================================
+   forms.css
+   Fields and form layout shared by every form in the project.
+
+   1. Text fields, lists and text areas
+   2. Check boxes
+   3. Validation
+   4. Form layout
+   ========================================================================== */
+
+
+/* 1. Text fields, lists and text areas
+   ========================================================================== */
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field__hint {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px var(--space-3);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.input:hover {
+  border-color: var(--text-secondary);
+}
+
+.input:focus {
+  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+}
+
+/* Replace the browser arrow so select boxes match the other fields. */
+select.input {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+}
+
+textarea.input {
+  min-height: 120px;
+  padding: 10px var(--space-3);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+
+/* 2. Check boxes
+   ========================================================================== */
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox input[type="checkbox"]:not(.star) {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+
+/* 3. Validation
+   The browser checks "required", "type" and "minlength" by itself.
+   :user-invalid applies only after the visitor has used the field.
+   ========================================================================== */
+
+.input:user-invalid {
+  border-color: var(--error);
+}
+
+.field:has(.input:user-invalid) .field__hint {
+  color: var(--error);
+}
+
+
+/* 4. Form layout
+   ========================================================================== */
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Full-width note editor used by the Add Note and Edit Note pages. */
+.note-editor {
+  max-width: 820px;
+  padding: var(--space-6);
+}
+
+.note-editor__title {
+  margin-bottom: var(--space-1);
+}
+
+.note-editor__intro {
+  margin-bottom: var(--space-5);
+}
+
+.note-editor__heading {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.note-editor__category {
+  max-width: 280px;
+}
+
+.note-editor__content {
+  min-height: 320px;
+}

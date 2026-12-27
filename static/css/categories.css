@@ -1,0 +1,57 @@
+/* ==========================================================================
+   categories.css
+   Categories page (categories.html): the category table on the left and one
+   side panel on the right for adding, viewing, editing or deleting.
+   ========================================================================== */
+
+.categories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.category-table__description {
+  color: var(--text-secondary);
+}
+
+.category-table .actions {
+  margin: 0 -6px;
+}
+
+/* Highlight the row that belongs to the open side panel. */
+.categories:has(#personal:target, #edit-personal:target, #delete-personal:target) [data-row="personal"],
+.categories:has(#education:target, #edit-education:target, #delete-education:target) [data-row="education"],
+.categories:has(#programming:target, #edit-programming:target, #delete-programming:target) [data-row="programming"],
+.categories:has(#business:target, #edit-business:target, #delete-business:target) [data-row="business"],
+.categories:has(#technology:target, #edit-technology:target, #delete-technology:target) [data-row="technology"],
+.categories:has(#important:target, #edit-important:target, #delete-important:target) [data-row="important"],
+.categories:has(#research:target, #edit-research:target, #delete-research:target) [data-row="research"] {
+  background: var(--blue-tint);
+}
+
+/* Side panel */
+.category-panel__text {
+  margin-bottom: var(--space-4);
+}
+
+.category-panel__heading {
+  margin-bottom: var(--space-1);
+  font-size: 14px;
+}
+
+.category-notes {
+  margin-bottom: var(--space-5);
+}
+
+.category-notes li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.category-notes time {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 13px;
+}

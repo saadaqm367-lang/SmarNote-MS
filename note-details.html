@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note Details | Smart Notes Management System</title>
+  <meta name="description" content="Full text and information for one sample note.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='4'%20fill='%23172B4D'/%3E%3Cpath%20d='M9%2012h14M9%2019h8'%20stroke='%23fff'%20stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/forms.css">
+  <link rel="stylesheet" href="static/css/notes.css">
+  <link rel="stylesheet" href="static/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <a class="brand" href="dashboard.html"><span class="brand__mark" aria-hidden="true"></span>Smart Notes</a>
+      <h1 class="topbar__title">Note Details</h1>
+      <form class="topbar__search" action="notes.html#search-results" role="search">
+        <label class="visually-hidden" for="topbar-search">Search notes</label>
+        <input class="input" type="search" id="topbar-search" placeholder="Search notes" required>
+        <button class="button" type="submit">Search</button>
+      </form>
+      <a class="topbar__user" href="profile.html">
+        <span class="topbar__initials" aria-hidden="true">LH</span>
+        <span class="topbar__name">Layla Hassan</span>
+      </a>
+      <button class="menu-button" type="button" popovertarget="sidebar">Menu</button>
+    </header>
+
+    <!-- Sidebar navigation. On small screens the Menu button opens it. -->
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation" popover>
+      <button class="sidebar__close" type="button" popovertarget="sidebar" popovertargetaction="hide">Close menu</button>
+      <ul class="sidebar__list">
+        <li><a class="sidebar__link" href="dashboard.html">Dashboard</a></li>
+        <li><a class="sidebar__link" href="notes.html" aria-current="true">All Notes <span class="sidebar__count">10</span></a></li>
+        <li><a class="sidebar__link" href="add-note.html">Add Note</a></li>
+        <li><a class="sidebar__link" href="categories.html">Categories <span class="sidebar__count">7</span></a></li>
+        <li><a class="sidebar__link" href="favorites.html">Favorites <span class="sidebar__count">4</span></a></li>
+      </ul>
+      <ul class="sidebar__list sidebar__list--account">
+        <li><a class="sidebar__link" href="profile.html">Profile</a></li>
+        <li><a class="sidebar__link" href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Page content -->
+    <main class="main" id="main-content">
+      <a class="back-link" href="notes.html">Back to Notes</a>
+
+      <!--
+        One article for each sample note. The id in the page address selects the
+        note, for example note-details.html#monthly-budget. Without an id, the
+        first note is shown. See "View switching" in style.css.
+      -->
+      <div class="view-group">
+
+        <article class="view" id="eigenvalues" aria-labelledby="eigenvalues-title">
+          <section class="delete-confirm" id="delete-eigenvalues" aria-labelledby="delete-eigenvalues-title">
+            <h2 id="delete-eigenvalues-title">Delete “Eigenvalues and eigenvectors”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#eigenvalues">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="eigenvalues-title">Eigenvalues and eigenvectors</h2>
+              <div class="note-content">
+                <p>An eigenvector keeps its direction when the matrix is applied to it; only its length or sign changes. The eigenvalue is the scale factor: Av = λv.</p>
+                <h3>Method</h3>
+                <ol>
+                  <li>Write A − λI by subtracting λ from each diagonal entry.</li>
+                  <li>Set the determinant equal to zero and solve for λ.</li>
+                  <li>For each λ, solve (A − λI)v = 0 to find the eigenvectors.</li>
+                </ol>
+                <h3>Worked check</h3>
+                <p>For the matrix with rows (2, 1) and (1, 2), the characteristic equation is (2 − λ)² − 1 = 0, so λ = 1 or λ = 3. The eigenvectors are (1, −1) and (1, 1).</p>
+                <p>Quick check for the exam: the eigenvalues must add up to the trace. Here 1 + 3 = 4 and 2 + 2 = 4.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#education">Education</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-12-21">21 December 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-12-23">23 December 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox">
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#eigenvalues">Edit Note</a>
+                <a class="button" href="#delete-eigenvalues">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="database-normalization" aria-labelledby="database-normalization-title">
+          <section class="delete-confirm" id="delete-database-normalization" aria-labelledby="delete-database-normalization-title">
+            <h2 id="delete-database-normalization-title">Delete “Database normalization rules”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#database-normalization">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="database-normalization-title">Database normalization rules</h2>
+              <div class="note-content">
+                <p>Summary of the week 9 lecture, rewritten in my own words for the exam.</p>
+                <h3>First normal form</h3>
+                <p>Every column holds one value and every row can be identified by a key. A phone column containing two numbers breaks the rule; the numbers belong in their own table.</p>
+                <h3>Second normal form</h3>
+                <p>The table is in first normal form and every non-key column depends on the whole key. In an enrolment table keyed by student and course, the course title depends on the course alone, so it moves out.</p>
+                <h3>Third normal form</h3>
+                <p>No non-key column depends on another non-key column. If a student row stores both the department and the department office, the office belongs in the department table.</p>
+                <p>Check before submitting the lab: can I change one fact by editing exactly one row?</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#education">Education</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-12-04">4 December 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-12-22">22 December 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox" checked>
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#database-normalization">Edit Note</a>
+                <a class="button" href="#delete-database-normalization">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="exam-timetable" aria-labelledby="exam-timetable-title">
+          <section class="delete-confirm" id="delete-exam-timetable" aria-labelledby="delete-exam-timetable-title">
+            <h2 id="delete-exam-timetable-title">Delete “Final exam timetable”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#exam-timetable">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="exam-timetable-title">Final exam timetable</h2>
+              <div class="note-content">
+                <p>Copied from the department notice board on 15 December. Check the board again the day before each exam.</p>
+                <ul>
+                  <li>Database Systems: Monday 11 January, 09:00, Hall B</li>
+                  <li>Linear Algebra: Thursday 14 January, 13:00, Room 204</li>
+                  <li>Algorithms: Monday 18 January, 09:00, Hall A</li>
+                  <li>Research Methods: Wednesday 20 January, 11:00, Room 118</li>
+                </ul>
+                <p>Bring the student card and two pens. Calculators are allowed for Linear Algebra only.</p>
+                <p>Arrive 20 minutes early for Hall B, because the front rows are filled first.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#important">Important</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-12-15">15 December 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-12-20">20 December 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox" checked>
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#exam-timetable">Edit Note</a>
+                <a class="button" href="#delete-exam-timetable">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="binary-search" aria-labelledby="binary-search-title">
+          <section class="delete-confirm" id="delete-binary-search" aria-labelledby="delete-binary-search-title">
+            <h2 id="delete-binary-search-title">Delete “Binary search mistakes to avoid”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#binary-search">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="binary-search-title">Binary search mistakes to avoid</h2>
+              <div class="note-content">
+                <p>The idea is simple, but I lost marks on the boundaries twice. These are the points to check every time.</p>
+                <ul>
+                  <li>The list must already be sorted. Sorting it first can cost more than a linear search if there is only one lookup.</li>
+                  <li>With an inclusive right boundary, the loop runs while left is less than or equal to right.</li>
+                  <li>After a comparison, move to middle + 1 or middle − 1. Reusing middle can loop forever.</li>
+                  <li>Return a clear “not found” value instead of the last index checked.</li>
+                </ul>
+                <p>Test with an empty list, one item, the first item, the last item and a missing value.</p>
+                <p>Each step halves the search area, so one million items need at most 20 comparisons.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#programming">Programming</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-12-18">18 December 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-12-18">18 December 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox">
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#binary-search">Edit Note</a>
+                <a class="button" href="#delete-binary-search">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="css-grid-patterns" aria-labelledby="css-grid-patterns-title">
+          <section class="delete-confirm" id="delete-css-grid-patterns" aria-labelledby="delete-css-grid-patterns-title">
+            <h2 id="delete-css-grid-patterns-title">Delete “CSS Grid patterns I reuse”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#css-grid-patterns">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="css-grid-patterns-title">CSS Grid patterns I reuse</h2>
+              <div class="note-content">
+                <p>Three layouts that cover most of the pages I build.</p>
+                <h3>Sidebar and content</h3>
+                <p>grid-template-columns: 240px minmax(0, 1fr). The minmax(0, 1fr) part stops long words and wide tables from pushing the page sideways.</p>
+                <h3>Columns that wrap without media queries</h3>
+                <p>repeat(auto-fit, minmax(240px, 1fr)) fits as many columns as the space allows.</p>
+                <h3>Form rows</h3>
+                <p>Two equal columns on wide screens and one column below 600px. Keep the label above the input so both sizes read the same way.</p>
+                <p>Use Grid when rows and columns both matter. Use Flexbox for a single row of buttons or links.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#programming">Programming</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-11-09">9 November 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-12-14">14 December 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox" checked>
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#css-grid-patterns">Edit Note</a>
+                <a class="button" href="#delete-css-grid-patterns">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="monthly-budget" aria-labelledby="monthly-budget-title">
+          <section class="delete-confirm" id="delete-monthly-budget" aria-labelledby="delete-monthly-budget-title">
+            <h2 id="delete-monthly-budget-title">Delete “Monthly budget”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#monthly-budget">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="monthly-budget-title">Monthly budget</h2>
+              <div class="note-content">
+                <p>Plan for a normal month during the semester. All amounts are in dollars.</p>
+                <ul>
+                  <li>Rent and utilities: 320</li>
+                  <li>Food: 180</li>
+                  <li>Transport: 45</li>
+                  <li>Phone and internet: 25</li>
+                  <li>Books and printing: 30</li>
+                  <li>Savings: 50</li>
+                </ul>
+                <p>Total: 650.</p>
+                <p>December needs 40 more for the bus ticket home. Take it from savings, not from food.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#personal">Personal</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-10-17">17 October 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-12-12">12 December 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox">
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#monthly-budget">Edit Note</a>
+                <a class="button" href="#delete-monthly-budget">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="reading-notes-memory" aria-labelledby="reading-notes-memory-title">
+          <section class="delete-confirm" id="delete-reading-notes-memory" aria-labelledby="delete-reading-notes-memory-title">
+            <h2 id="delete-reading-notes-memory-title">Delete “Reading notes: note-taking and memory”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#reading-notes-memory">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="reading-notes-memory-title">Reading notes: note-taking and memory</h2>
+              <div class="note-content">
+                <p>Sources for the introduction of the research methods report.</p>
+                <ul>
+                  <li>Mueller and Oppenheimer (2014): students who wrote by hand did better on conceptual questions than students who typed. Typed notes contained more word-for-word copying.</li>
+                  <li>Urry et al. (2021): a direct replication that did not find the same advantage. Cite both papers, not only the first.</li>
+                  <li>Karpicke and Blunt (2011): recalling a text from memory led to better learning than drawing concept maps of it.</li>
+                </ul>
+                <p>Working argument: the tool matters less than what is done with the notes afterwards. Reviewing and self-testing should be the centre of the report.</p>
+                <p>Still to find: a study about organizing notes by category.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#research">Research</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-11-12">12 November 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-12-02">2 December 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox" checked>
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#reading-notes-memory">Edit Note</a>
+                <a class="button" href="#delete-reading-notes-memory">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="cafe-website-brief" aria-labelledby="cafe-website-brief-title">
+          <section class="delete-confirm" id="delete-cafe-website-brief" aria-labelledby="delete-cafe-website-brief-title">
+            <h2 id="delete-cafe-website-brief-title">Delete “Café website brief”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#cafe-website-brief">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="cafe-website-brief-title">Café website brief</h2>
+              <div class="note-content">
+                <p>First meeting with the café owner, 19 November. Practice project for the business communication module.</p>
+                <ul>
+                  <li>Goal: customers can check the menu and opening hours on a phone.</li>
+                  <li>Pages: home, menu, location and contact. No online ordering in the first version.</li>
+                  <li>Content: the owner sends the menu text and eight photos by 30 November.</li>
+                  <li>Budget: fixed price, paid in two parts.</li>
+                </ul>
+                <p>Questions to confirm: who updates the menu when prices change, and is the current domain name still registered?</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#business">Business</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-11-19">19 November 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-11-26">26 November 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox">
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#cafe-website-brief">Edit Note</a>
+                <a class="button" href="#delete-cafe-website-brief">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="usability-test-questions" aria-labelledby="usability-test-questions-title">
+          <section class="delete-confirm" id="delete-usability-test-questions" aria-labelledby="delete-usability-test-questions-title">
+            <h2 id="delete-usability-test-questions-title">Delete “Usability test questions”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#usability-test-questions">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="usability-test-questions-title">Usability test questions</h2>
+              <div class="note-content">
+                <p>Five participants, about 15 minutes each. Give the tasks first and ask for opinions afterwards.</p>
+                <ol>
+                  <li>Find the note about the exam timetable.</li>
+                  <li>Add a note to the Research category.</li>
+                  <li>Mark any note as a favorite.</li>
+                  <li>Find every note created in November.</li>
+                </ol>
+                <h3>After the tasks</h3>
+                <ul>
+                  <li>What was harder than you expected?</li>
+                  <li>Where did you look first for the search box?</li>
+                  <li>What would stop you from using this every week?</li>
+                </ul>
+                <p>Record the time for each task and any wrong turns. Do not help unless a participant asks twice.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#research">Research</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-11-24">24 November 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-11-24">24 November 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox">
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#usability-test-questions">Edit Note</a>
+                <a class="button" href="#delete-usability-test-questions">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="view" id="coursework-backup" aria-labelledby="coursework-backup-title">
+          <section class="delete-confirm" id="delete-coursework-backup" aria-labelledby="delete-coursework-backup-title">
+            <h2 id="delete-coursework-backup-title">Delete “Backup plan for coursework”?</h2>
+            <p class="delete-confirm__text">In a complete system the note would be removed permanently. In this demonstration nothing is deleted.</p>
+            <p class="button-row">
+              <a class="button button--danger" href="notes.html#note-deleted">Delete note</a>
+              <a class="button" href="#coursework-backup">Cancel</a>
+            </p>
+          </section>
+          <div class="panel note-details">
+            <div class="note-details__main">
+              <h2 class="note-details__title" id="coursework-backup-title">Backup plan for coursework</h2>
+              <div class="note-content">
+                <p>Follows the 3-2-1 rule: three copies, on two types of storage, with one kept somewhere else.</p>
+                <ul>
+                  <li>Working copy on the laptop.</li>
+                  <li>Second copy on the external drive, every Friday evening.</li>
+                  <li>Third copy in cloud storage, synced automatically.</li>
+                </ul>
+                <p>Code projects also go to GitHub after each working session. A synced folder is not a full backup: a file deleted on the laptop is deleted in the cloud as well.</p>
+                <p>Test a restore once a month by opening one old file from the external drive.</p>
+              </div>
+            </div>
+            <aside class="note-details__side" aria-label="Note information">
+              <dl class="details-list">
+                <div>
+                  <dt>Category</dt>
+                  <dd><a href="categories.html#technology">Technology</a></dd>
+                </div>
+                <div>
+                  <dt>Created</dt>
+                  <dd><time datetime="2026-10-28">28 October 2026</time></dd>
+                </div>
+                <div>
+                  <dt>Last updated</dt>
+                  <dd><time datetime="2026-11-05">5 November 2026</time></dd>
+                </div>
+              </dl>
+              <label class="checkbox">
+                <input class="star" type="checkbox">
+                Favorite
+              </label>
+              <p class="button-row">
+                <a class="button button--primary" href="edit-note.html#coursework-backup">Edit Note</a>
+                <a class="button" href="#delete-coursework-backup">Delete</a>
+              </p>
+            </aside>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Academic frontend project. All notes, names and dates are sample content, and nothing you enter is saved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

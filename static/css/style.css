@@ -1,0 +1,601 @@
+/* ==========================================================================
+   style.css
+   Shared design system: colors, typography, page layout and the components
+   that appear on more than one page. Loaded first on every page.
+
+   1. Design tokens
+   2. Reset and base elements
+   3. Accessibility helpers
+   4. Page layout (top bar, sidebar, main, footer)
+   5. Buttons and links
+   6. Panels
+   7. Data tables
+   8. Demonstration messages
+   9. View switching with :target
+   ========================================================================== */
+
+
+/* 1. Design tokens
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --navy: #172B4D;
+  --navy-light: #263D63;
+  --blue: #2563EB;
+  --blue-dark: #1D4ED8;
+  --blue-tint: #EFF4FE;
+
+  /* Surfaces and text */
+  --background: #F5F6F8;
+  --surface: #FFFFFF;
+  --text: #1E293B;
+  --text-secondary: #64748B;
+  /* Slightly darker, for small text placed directly on the page background. */
+  --text-secondary-dark: #526075;
+  --border: #E2E8F0;
+  --border-input: #8592A6;
+
+  /* Status */
+  --success: #15803D;
+  --warning: #D97706;
+  --error: #DC2626;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Shape and layout */
+  --radius: 5px;
+  --shadow: 0 1px 2px rgba(23, 43, 77, 0.06);
+  --sidebar-width: 232px;
+  --topbar-height: 60px;
+  --content-width: 1160px;
+
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* 2. Reset and base elements
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1, h2, h3,
+p, ul, ol, dl, dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:hover {
+  color: var(--blue-dark);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* One visible focus style for every control that can be reached by keyboard. */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+
+/* 3. Accessibility helpers
+   ========================================================================== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hidden above the page until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: var(--space-4);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+
+/* 4. Page layout
+   ========================================================================== */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: var(--topbar-height) 1fr auto;
+  min-height: 100vh;
+  /* Two flat colors: keeps the sidebar column navy on pages taller than the
+     screen, for example when a whole page is printed or captured. */
+  background: linear-gradient(to right, var(--navy) var(--sidebar-width), transparent var(--sidebar-width));
+}
+
+/* Top bar. The first column matches the sidebar, so the application name
+   sits at the top of the navy column. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) auto auto;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #FFFFFF;
+}
+
+.topbar .brand {
+  height: var(--topbar-height);
+  padding: 0 var(--space-5);
+  background: var(--navy);
+}
+
+.topbar .brand:focus-visible {
+  outline-color: #FFFFFF;
+  outline-offset: -4px;
+}
+
+/* Logo: a small page with two written lines, drawn with borders only. */
+.brand__mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 18px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: #FFFFFF;
+}
+
+.brand__mark::before,
+.brand__mark::after {
+  content: "";
+  border-top: 2px solid var(--blue);
+}
+
+.brand__mark::after {
+  width: 60%;
+}
+
+.topbar__title {
+  padding-left: var(--space-8);
+  font-size: 18px;
+}
+
+.topbar__search {
+  display: flex;
+  gap: var(--space-2);
+  width: 320px;
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-6);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.topbar__user:hover .topbar__name {
+  text-decoration: underline;
+}
+
+.topbar__initials {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* The menu button is only needed on small screens (see responsive.css). */
+.menu-button,
+.sidebar__close {
+  display: none;
+}
+
+/* Sidebar. The element has the HTML "popover" attribute so that the menu
+   button can open it on small screens without JavaScript. On large screens
+   these rules replace the browser's popover styling with a fixed column. */
+.sidebar {
+  position: sticky;
+  inset: auto;
+  top: var(--topbar-height);
+  grid-row: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  height: calc(100vh - var(--topbar-height));
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  border: 0;
+  overflow-y: auto;
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.sidebar__list {
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar__list--account {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px var(--space-3);
+  border-radius: var(--radius);
+  color: #CDD6E4;
+  text-decoration: none;
+}
+
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+}
+
+.sidebar__link[aria-current] {
+  background: var(--navy-light);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.sidebar__link:focus-visible {
+  outline-color: #FFFFFF;
+  outline-offset: -2px;
+}
+
+.sidebar__count {
+  color: #AEBBD0;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.main {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--space-8));
+  padding: var(--space-6) var(--space-8) var(--space-8);
+}
+
+.footer {
+  grid-column: 2;
+  padding: var(--space-4) var(--space-8);
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary-dark);
+  font-size: 13px;
+}
+
+/* Short introduction line at the top of a page, with optional buttons. */
+.page-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.page-intro__text {
+  max-width: 68ch;
+  color: var(--text-secondary-dark);
+}
+
+
+/* 5. Buttons and links
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px var(--space-4);
+  border: 1px solid #C3CCD9;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--border-input);
+  background: #F8FAFC;
+  color: var(--text);
+}
+
+.button--primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #FFFFFF;
+}
+
+.button--primary:hover {
+  border-color: var(--blue-dark);
+  background: var(--blue-dark);
+  color: #FFFFFF;
+}
+
+.button--danger {
+  border-color: var(--error);
+  background: var(--error);
+  color: #FFFFFF;
+}
+
+.button--danger:hover {
+  border-color: #B91C1C;
+  background: #B91C1C;
+  color: #FFFFFF;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Compact text links used for the actions on a note or a category. */
+.actions {
+  display: flex;
+  gap: var(--space-1);
+  font-size: 14px;
+}
+
+.actions a {
+  padding: var(--space-1) 6px;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.actions a:hover {
+  background: var(--blue-tint);
+  text-decoration: underline;
+}
+
+.actions .actions__delete {
+  color: var(--text-secondary);
+}
+
+.actions .actions__delete:hover {
+  background: #FEF2F2;
+  color: #B91C1C;
+}
+
+/* Favorite control: a real checkbox drawn as a star. */
+.star {
+  flex: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background: #94A3B8;
+  -webkit-mask: var(--star-outline) center / contain no-repeat;
+  mask: var(--star-outline) center / contain no-repeat;
+  cursor: pointer;
+
+  --star-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8L3.5 9.7l5.9-.9z'/%3E%3C/svg%3E");
+  --star-filled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-1z'/%3E%3C/svg%3E");
+}
+
+.star:hover {
+  background: var(--text-secondary);
+}
+
+.star:checked {
+  background: var(--warning);
+  -webkit-mask-image: var(--star-filled);
+  mask-image: var(--star-filled);
+}
+
+/* A mask also hides outlines, so keyboard focus is shown by color. */
+.star:focus-visible {
+  background: var(--blue);
+}
+
+
+/* 6. Panels
+   ========================================================================== */
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: 14px var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.panel__header a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.panel__body {
+  padding: var(--space-5);
+}
+
+.muted {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+
+/* 7. Data tables
+   ========================================================================== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  vertical-align: baseline;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table thead th {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table .table__number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 8. Demonstration messages
+   A message is hidden until its id is in the page address, for example
+   notes.html#note-saved. Forms and buttons link to these ids.
+   ========================================================================== */
+
+.message {
+  display: none;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #BFD0F5;
+  border-radius: var(--radius);
+  background: var(--blue-tint);
+}
+
+.message:target {
+  display: flex;
+}
+
+
+/* 9. View switching with :target
+   A .view-group holds several .view elements but shows only one of them:
+   - the view whose id is in the page address (or that contains that id);
+   - otherwise the first view.
+   Used for note details, edit forms, category panels and the profile.
+   ========================================================================== */
+
+.view {
+  display: none;
+}
+
+.view:target,
+.view:has(:target),
+.view-group:not(:has(:target)) > .view:first-child {
+  display: block;
+}
+
+/* Leave room above the target so the page does not jump under the top bar. */
+:target {
+  scroll-margin-top: calc(var(--topbar-height) + 110px);
+}
