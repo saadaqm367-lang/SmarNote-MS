@@ -204,4 +204,5 @@ The finished site opens on the Login form. After login, the visitor can move bet
 - Keyword search cannot run in HTML and CSS. The search form opens a fixed example of the results layout.
 - The Sign Up form cannot compare the two passwords, because that needs a script or a server.
 - A star changed on one page returns to its original state when the page is opened again.
+- On the live site, Netlify adds its own "Powered by Netlify" badge, which uses a small script. It is part of the free hosting plan and not part of this project. The source code contains no JavaScript.
 - To save real data, the project would need a backend and a database, which are outside its scope.
